@@ -519,6 +519,64 @@ async function main() {
     });
   }
 
+  // 9b. Verified Faculty Coordinators (only seeded if faculty team has no members yet)
+  const facultyTeam = await prisma.team.findUnique({ where: { slug: "faculty-coordinator" } });
+  if (facultyTeam) {
+    const existingFacultyCount = await prisma.teamMember.count({ where: { teamId: facultyTeam.id } });
+    if (existingFacultyCount === 0) {
+      const facultyList = [
+        { name: "Mr. Shritosh Kumar", designation: "HOD CSE", department: "CSE", photoUrl: "/images/faculty/shritosh-kumar.jpg", sortOrder: 0 },
+        { name: "Mr. Debesh Shandilya", designation: "Asst. Prof. CSE", department: "CSE", photoUrl: "/images/faculty/debesh-shandilya.jpg", sortOrder: 1 },
+        { name: "Mr. Manish Kumar", designation: "Asst. Prof. CSE", department: "CSE", photoUrl: "/images/faculty/manish-kumar.jpg", sortOrder: 2 },
+        { name: "Mr. Dharmveer Kumar", designation: "Asst. Prof. CSE", department: "CSE", photoUrl: "/images/faculty/dharmveer-kumar.jpg", sortOrder: 3 },
+        { name: "Miss. Kanchan Kumari", designation: "Asst. Prof. CSE", department: "CSE", photoUrl: "/images/faculty/kanchan-kumari.jpg", sortOrder: 4 },
+        { name: "Miss. Navodita Saini", designation: "Asst. Prof. CSE", department: "CSE", photoUrl: "/images/faculty/navodita-saini.jpg", sortOrder: 5 },
+        { name: "Mr. Prashant Kumar", designation: "Asst. Prof. CSE", department: "CSE", photoUrl: "/images/faculty/prashant-kumar.jpg", sortOrder: 6 },
+        { name: "Miss. Jyoti Kumari", designation: "Asst. Prof. CSE", department: "CSE", photoUrl: "/images/faculty/jyoti-kumari.jpg", sortOrder: 7 },
+      ];
+      await prisma.teamMember.createMany({
+        data: facultyList.map((f) => ({
+          teamId: facultyTeam.id,
+          name: f.name,
+          designation: f.designation,
+          department: f.department,
+          photoUrl: f.photoUrl,
+          sortOrder: f.sortOrder,
+          published: true,
+          featured: false,
+          skills: "[]",
+        })),
+      });
+    }
+  }
+
+  // 9c. Featured Project: InterviewX (only created if missing)
+  const adminOwner = await prisma.user.findUnique({ where: { email: configuredEmail } });
+  if (adminOwner) {
+    await prisma.project.upsert({
+      where: { slug: "interviewx" },
+      update: {},
+      create: {
+        title: "InterviewX",
+        slug: "interviewx",
+        shortDescription:
+          "Production-grade live technical interview platform combining isolated multi-language sandboxes, conflict-free collaborative code editing, and AI-assisted engineering advisory.",
+        fullDescription:
+          "InterviewX (\"Technical interviews, built on evidence.\") is a production-grade live technical assessment platform engineered with isolated multi-language code execution, deterministic AST scoring, real-time collaboration, and structured AI-assisted engineering advisory.\n\nCore Architecture & Capabilities:\n• Deterministic AST & Syscall Isolation: Ephemeral, memory-bounded (128 MB Cgroup) execution sandbox with Linux seccomp-bpf syscall filtering and a 2500ms hard wall-clock deadline.\n• Differential AST & Complexity Analysis: Multi-language static profiling across Python 3.10, TypeScript, Node.js 20, C++17, and Java 17.\n• Conflict-Free WebSocket Synchrony: Real-time collaborative workspace with vector clocks, server-authoritative timers, and presence heartbeats.\n• Zero-Leak Cryptographic Invariants: Server-side hidden test matrices with HMAC-SHA256 verification and Jose JWT session policies.\n• Amortized Big-O Heuristic Engine: Synthetic workload scaling up to N = 10^5 to surface quadratic regressions.\n• Gemini 1.5 Cognitive Advisory: Structured Zod-validated AI copilot hints and probe suggestions.\n• Tamper-Evident Assessment Dossiers: Reproducible evaluation reports combining AST metrics, test vectors, and psychometric analytics.\n\nDeveloper: Shivam (Shivam Sony) — IGNITE Technical & Innovation Club, GEC Jamui.",
+        category: "AI/ML",
+        thumbnailUrl: "/images/projects/interviewx.png",
+        techStack: JSON.stringify(["Next.js", "TypeScript", "Google Gemini 1.5", "Judge0 CE", "WebSocket", "Jose JWT", "Zod"]),
+        contributors: JSON.stringify([{ name: "Shivam", role: "Developer", github: "https://github.com/Shivam0400" }]),
+        liveDemoUrl: "https://interviewx-kappa.vercel.app/",
+        documentationUrl: "https://interviewx-kappa.vercel.app/security",
+        authorId: adminOwner.id,
+        status: "APPROVED",
+        featured: true,
+        published: true,
+      },
+    });
+  }
+
   // 10. Starter Announcements
   const existingAnnouncement = await prisma.announcement.findFirst();
   if (!existingAnnouncement) {
