@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "postinstall": "node scripts/prepare-prisma.mjs && prisma generate",
+    "build": "node scripts/prepare-prisma.mjs && prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
@@ -12,6 +13,7 @@
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
+    "db:deploy": "node scripts/prepare-prisma.mjs && prisma db push && tsx prisma/seed.ts",
     "test:e2e": "tsx scripts/e2e-verify.ts"
   },
   "dependencies": {
