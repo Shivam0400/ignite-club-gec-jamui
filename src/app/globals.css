@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --bg-primary: #080b12;
+  --bg-secondary: #0d1420;
+  --bg-card: #121c2a;
+  --bg-elevated: #192536;
+  --accent-primary: #ff6b2c;
+  --accent-secondary: #ffb347;
+  --text-primary: #f8fafc;
+  --text-secondary: #a1afc0;
+  --border-subtle: #263548;
+  --grid-line: rgba(38, 53, 72, 0.28);
+  --card-glass: rgba(18, 28, 42, 0.8);
+  --card-shadow: 0 14px 38px -18px rgba(0, 0, 0, 0.65);
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+}
+
+html.light {
+  color-scheme: light;
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-elevated: #e2e8f0;
+  --accent-primary: #ea580c;
+  --accent-secondary: #c2410c;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #cbd5e1;
+  --grid-line: rgba(148, 163, 184, 0.28);
+  --card-glass: rgba(255, 255, 255, 0.88);
+  --card-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.12);
+  --status-success: #16a34a;
+  --status-warning: #d97706;
+  --status-error: #dc2626;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-jetbrains-mono), monospace;
+  }
+}
+
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.ignite-card {
+  background-color: var(--card-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.ignite-card:hover {
+  border-color: rgba(255, 107, 44, 0.5);
+  box-shadow: 0 16px 40px -18px rgba(255, 107, 44, 0.24);
+}
+
+/* Spotlight radial card glow */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 107, 44, 0.14),
+    transparent 55%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Subtle animated border beam for featured hero terminal */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 34px -10px rgba(255, 107, 44, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 46px -8px rgba(255, 179, 71, 0.45);
+  }
+}
+
+.orange-glow-ring {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Seamless Light Mode Adaptation across all portals & subpages */
+html.light [class*="bg-[#080B12]"] {
+  background-color: var(--bg-primary) !important;
+}
+html.light [class*="bg-[#0D1420]"] {
+  background-color: var(--bg-secondary) !important;
+}
+html.light [class*="bg-[#121C2A]"] {
+  background-color: var(--bg-card) !important;
+}
+html.light [class*="bg-[#192536]"] {
+  background-color: var(--bg-elevated) !important;
+}
+html.light [class*="border-[#263548]"] {
+  border-color: var(--border-subtle) !important;
+}
+html.light [class*="divide-[#263548]"] > :not(:last-child) {
+  border-color: var(--border-subtle) !important;
+}
+html.light [class*="text-[#F8FAFC]"] {
+  color: var(--text-primary) !important;
+}
+html.light [class*="text-[#A1AFC0]"] {
+  color: var(--text-secondary) !important;
+}
+html.light [class*="text-[#FFB347]"] {
+  color: #c2410c !important;
+}
+html.light .text-white:not([class*="bg-[#FF6B2C]"]):not([class*="bg-[#22C55E]"]):not([class*="bg-[#EF4444]"]):not(.keep-white) {
+  color: var(--text-primary) !important;
+}
+html.light .hover\:text-white:hover {
+  color: #0f172a !important;
+}
+html.light input,
+html.light textarea,
+html.light select {
+  color: #0f172a !important;
+}
+html.light .terminal-surface,
+html.light .terminal-surface * {
+  /* Keep code terminal cleanly readable in light mode too */
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff6b2c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orange-glow-ring {
+    animation: none;
+  }
+}
