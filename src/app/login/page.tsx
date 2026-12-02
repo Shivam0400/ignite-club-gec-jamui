@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff, Loader2, Lock, Mail, CheckCircle2, AlertCircle, ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { GlobalAnimatedBackdrop } from "@/components/GlobalAnimatedBackdrop";
 import { useToast } from "@/components/Providers";
 import { isAdminPortalRole } from "@/lib/rbac";
 
@@ -86,11 +87,7 @@ function LoginFormInner() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-4 py-10">
-      <div className="tech-grid-bg pointer-events-none fixed inset-0 opacity-35" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-1/2 h-80 w-96 -translate-x-1/2 rounded-full bg-[#FF6B2C]/14 blur-[120px]"
-      />
+      <GlobalAnimatedBackdrop />
 
       <div className="fixed top-4 right-4 left-4 z-20 mx-auto flex max-w-5xl items-center justify-between">
         <Link

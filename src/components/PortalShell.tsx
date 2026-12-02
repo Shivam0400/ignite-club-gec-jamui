@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { GlobalAnimatedBackdrop } from "@/components/GlobalAnimatedBackdrop";
 import { cn } from "@/lib/utils";
 import { isAdminPortalRole } from "@/lib/rbac";
 
@@ -139,14 +140,15 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
   );
 
   return (
-    <div className="flex min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className="relative flex min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <GlobalAnimatedBackdrop subtle />
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)] lg:block">
+      <aside className="relative z-10 hidden w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 backdrop-blur-xl lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{navContent}</div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/90 px-4 backdrop-blur-xl lg:px-8">
           <div className="flex items-center gap-3">
             <button

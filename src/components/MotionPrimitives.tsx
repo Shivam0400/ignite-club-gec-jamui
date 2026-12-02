@@ -52,30 +52,30 @@ export function CyberHeadingDecor({
 }) {
   return (
     <div className={cn("relative inline-block max-w-full", className)}>
-      {/* Cyber vertical laser lines + glowing nodes inspired by futuristic display lettering */}
+      {/* Cyber vertical laser lines + glowing nodes */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-3 left-[6%] h-7 w-[1.5px] bg-gradient-to-b from-transparent via-[#FF6B2C] to-[#FFB347] opacity-70"
+        className="pointer-events-none absolute -top-3 left-[6%] h-7 w-[1.5px] bg-gradient-to-b from-transparent via-[#22D3EE] to-[#A855F7] opacity-80"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-2 right-[14%] h-9 w-[1.5px] bg-gradient-to-b from-[#FFB347] via-[#FF6B2C]/70 to-transparent opacity-65"
+        className="pointer-events-none absolute -top-2 right-[14%] h-9 w-[1.5px] bg-gradient-to-b from-[#EC4899] via-[#A855F7]/70 to-transparent opacity-75"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-2.5 left-[28%] h-6 w-[1.5px] bg-gradient-to-t from-transparent via-[#FF6B2C]/80 to-transparent opacity-65"
+        className="pointer-events-none absolute -bottom-2.5 left-[28%] h-6 w-[1.5px] bg-gradient-to-t from-transparent via-[#22D3EE]/80 to-transparent opacity-75"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-2.5 left-[18%] h-1.5 w-1.5 rounded-full bg-[#FF6B2C] shadow-[0_0_8px_#FF6B2C]"
+        className="pointer-events-none absolute -top-2.5 left-[18%] h-1.5 w-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1 -right-2 h-1.5 w-1.5 rounded-full bg-[#FFB347] shadow-[0_0_8px_#FFB347]"
+        className="pointer-events-none absolute top-1 -right-2 h-1.5 w-1.5 rounded-full bg-[#EC4899] shadow-[0_0_8px_#EC4899]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-1.5 right-[22%] h-1 w-1 rounded-full bg-[#FF6B2C]"
+        className="pointer-events-none absolute -bottom-1.5 right-[22%] h-1 w-1 rounded-full bg-[#A855F7]"
       />
       {children}
     </div>
@@ -107,9 +107,9 @@ export function SectionHeader({
       )}
     >
       <div className="max-w-2xl">
-        <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B2C] uppercase">
+        <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#22D3EE] uppercase">
           {index && (
-            <span className="rounded border border-[#FF6B2C]/35 bg-[#FF6B2C]/10 px-1.5 py-0.5 text-[10px] text-[#FF6B2C]">
+            <span className="rounded border border-[#22D3EE]/40 bg-gradient-to-r from-[#06B6D4]/20 to-[#8B5CF6]/20 px-1.5 py-0.5 text-[10px] text-[#22D3EE]">
               {index}
             </span>
           )}
@@ -190,7 +190,7 @@ export function ScrollProgressBar() {
     <motion.div
       style={{ scaleX }}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#FF6B2C] via-[#FFB347] to-[#FF6B2C]"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#06B6D4] via-[#8B5CF6] to-[#EC4899]"
     />
   );
 }
@@ -412,7 +412,7 @@ export function HeroTerminal({ className }: { className?: string }) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]/85" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]/85" />
           <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#94A3B8]">
-            <Terminal className="h-3 w-3 text-[#FF6B2C]" /> ignite-cli
+            <Terminal className="h-3 w-3 text-[#22D3EE]" /> ignite-cli
           </span>
         </div>
         <div className="flex gap-1">
@@ -424,7 +424,7 @@ export function HeroTerminal({ className }: { className?: string }) {
               className={cn(
                 "rounded-md px-2 py-0.5 font-mono text-[10px] uppercase transition",
                 tab === t
-                  ? "bg-[#FF6B2C] text-white"
+                  ? "bg-gradient-to-r from-[#06B6D4] to-[#8B5CF6] text-white shadow-sm shadow-[#06B6D4]/30"
                   : "text-[#94A3B8] hover:bg-[#1E293B] hover:text-white"
               )}
             >
@@ -439,7 +439,7 @@ export function HeroTerminal({ className }: { className?: string }) {
         <p className="flex items-center gap-2 text-[#94A3B8]">
           <span className="text-[#22C55E]">➜</span>
           <span className="truncate text-[#F8FAFC]">{current.cmd}</span>
-          <span className="inline-block h-3.5 w-1.5 shrink-0 animate-pulse bg-[#FF6B2C]" />
+          <span className="inline-block h-3.5 w-1.5 shrink-0 animate-pulse bg-[#22D3EE]" />
         </p>
 
         <AnimatePresence mode="wait">
@@ -460,7 +460,7 @@ export function HeroTerminal({ className }: { className?: string }) {
                 className="flex flex-col gap-0.5 sm:flex-row sm:gap-2.5"
               >
                 <span className="w-24 shrink-0 text-[#64748B]">{line.key}:</span>
-                <span className={line.accent ? "text-[#FFB347]" : "text-[#E2E8F0]"}>
+                <span className={line.accent ? "text-[#22D3EE]" : "text-[#E2E8F0]"}>
                   {line.val}
                 </span>
               </motion.div>

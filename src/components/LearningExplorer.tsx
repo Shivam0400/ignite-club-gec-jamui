@@ -27,7 +27,9 @@ function DifficultyBars({ level }: { level: string }) {
           key={step}
           className={cn(
             "h-2 w-1 rounded-xs",
-            step <= filled ? "bg-[#FF6B2C]" : "bg-[var(--border-subtle)]"
+            step <= filled
+              ? "bg-gradient-to-t from-[#06B6D4] to-[#A855F7]"
+              : "bg-[var(--border-subtle)]"
           )}
         />
       ))}

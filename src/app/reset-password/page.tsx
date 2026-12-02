@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { GlobalAnimatedBackdrop } from "@/components/GlobalAnimatedBackdrop";
 import { useToast } from "@/components/Providers";
 
 function ResetFormInner() {
@@ -46,7 +47,7 @@ function ResetFormInner() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-4 py-10">
-      <div className="tech-grid-bg pointer-events-none fixed inset-0 opacity-35" />
+      <GlobalAnimatedBackdrop />
       <div className="fixed top-4 right-4 z-20">
         <ThemeToggle />
       </div>

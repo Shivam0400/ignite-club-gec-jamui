@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { safeJsonParse } from "@/lib/utils";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { GlobalAnimatedBackdrop } from "@/components/GlobalAnimatedBackdrop";
 
 export async function getSiteSettings() {
   const row = await prisma.websiteSetting.findUnique({ where: { key: "global" } }).catch(() => null);
@@ -27,7 +28,8 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
   const [settings, user] = await Promise.all([getSiteSettings(), getCurrentUser()]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+    <div className="relative flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <GlobalAnimatedBackdrop />
       <Navbar
         logoUrl={settings.logoUrl}
         clubName={settings.clubName}
@@ -42,7 +44,7 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
             : null
         }
       />
-      <main className="flex-1">{children}</main>
+      <main className="relative z-10 flex-1">{children}</main>
       <Footer settings={settings} />
     </div>
   );

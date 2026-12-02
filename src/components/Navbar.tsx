@@ -65,21 +65,21 @@ export function Navbar({
         className={cn(
           "sticky top-0 z-50 w-full transition-all duration-300",
           scrolled
-            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 shadow-lg shadow-black/20 backdrop-blur-xl"
-            : "border-b border-[var(--border-subtle)]/40 bg-[var(--bg-primary)]/75 backdrop-blur-lg"
+            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 shadow-lg shadow-black/25 backdrop-blur-2xl"
+            : "border-b border-[var(--border-subtle)]/40 bg-[var(--bg-primary)]/55 backdrop-blur-xl"
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left: Official Logo */}
           <Link href="/" className="group flex shrink-0 items-center gap-2.5 focus:outline-none">
             <div className="rounded-full p-0.5 transition-transform duration-300 group-hover:scale-105">
-              <BrandLogo size={38} src={logoUrl} priority className="border border-[#FF6B2C]/60" />
+              <BrandLogo size={38} src={logoUrl} priority className="border border-[#22D3EE]/70" />
             </div>
             <div className="flex flex-col leading-none">
               <span className="font-heading text-sm font-bold tracking-wider text-[var(--text-primary)] sm:text-base">
                 {clubName.includes("IGNITE") ? "IGNITE" : clubName}
               </span>
-              <span className="mt-0.5 font-mono text-[9.5px] font-semibold tracking-[0.18em] text-[#FF6B2C] uppercase">
+              <span className="mt-0.5 font-mono text-[9.5px] font-semibold tracking-[0.18em] text-[#22D3EE] uppercase">
                 GEC Jamui
               </span>
             </div>
@@ -87,7 +87,7 @@ export function Navbar({
 
           {/* Center Navigation Pill */}
           <nav
-            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)]/75 bg-[var(--bg-secondary)]/75 px-1.5 py-1 backdrop-blur-md xl:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)]/80 bg-[var(--bg-secondary)]/70 px-1.5 py-1 backdrop-blur-md xl:flex"
             aria-label="Main navigation"
           >
             {CENTER_LINKS.map((item) => {
@@ -107,7 +107,7 @@ export function Navbar({
                     <motion.span
                       layoutId="navbar-active-pill"
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/14"
+                      className="absolute inset-0 rounded-full border border-[#22D3EE]/45 bg-gradient-to-r from-[#06B6D4]/20 to-[#8B5CF6]/20"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>

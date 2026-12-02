@@ -33,7 +33,6 @@ import {
   Reveal,
   SectionHeader,
   SpotlightCard,
-  TechCircuitCanvas,
 } from "@/components/MotionPrimitives";
 import type { HomeCmsContent } from "@/lib/cms-defaults";
 import { cn, formatDate, safeJsonParse } from "@/lib/utils";
@@ -48,6 +47,37 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Flame,
   Wrench,
 };
+
+const VIBRANT_THEMES = [
+  {
+    topBar: "from-[#06B6D4] via-[#22D3EE] to-transparent",
+    iconBox:
+      "border-[#06B6D4]/45 bg-gradient-to-br from-[#06B6D4]/25 to-[#06B6D4]/5 text-[#22D3EE] group-hover:from-[#06B6D4] group-hover:to-[#0284C7] group-hover:text-white",
+    pill: "text-[#22D3EE] border-[#06B6D4]/35 bg-[#06B6D4]/10",
+    dot: "bg-[#22D3EE]",
+  },
+  {
+    topBar: "from-[#8B5CF6] via-[#A855F7] to-transparent",
+    iconBox:
+      "border-[#8B5CF6]/45 bg-gradient-to-br from-[#8B5CF6]/25 to-[#8B5CF6]/5 text-[#A855F7] group-hover:from-[#8B5CF6] group-hover:to-[#6D28D9] group-hover:text-white",
+    pill: "text-[#A855F7] border-[#8B5CF6]/35 bg-[#8B5CF6]/10",
+    dot: "bg-[#A855F7]",
+  },
+  {
+    topBar: "from-[#EC4899] via-[#F472B6] to-transparent",
+    iconBox:
+      "border-[#EC4899]/45 bg-gradient-to-br from-[#EC4899]/25 to-[#EC4899]/5 text-[#F472B6] group-hover:from-[#EC4899] group-hover:to-[#BE185D] group-hover:text-white",
+    pill: "text-[#F472B6] border-[#EC4899]/35 bg-[#EC4899]/10",
+    dot: "bg-[#F472B6]",
+  },
+  {
+    topBar: "from-[#10B981] via-[#34D399] to-transparent",
+    iconBox:
+      "border-[#10B981]/45 bg-gradient-to-br from-[#10B981]/25 to-[#10B981]/5 text-[#34D399] group-hover:from-[#10B981] group-hover:to-[#047857] group-hover:text-white",
+    pill: "text-[#34D399] border-[#10B981]/35 bg-[#10B981]/10",
+    dot: "bg-[#34D399]",
+  },
+] as const;
 
 interface HomeClientProps {
   cms: HomeCmsContent;
@@ -113,7 +143,9 @@ function DifficultyBars({ level }: { level: string }) {
           key={step}
           className={cn(
             "h-2 w-1 rounded-xs",
-            step <= filled ? "bg-[#FF6B2C]" : "bg-[var(--border-subtle)]"
+            step <= filled
+              ? "bg-gradient-to-t from-[#06B6D4] to-[#A855F7]"
+              : "bg-[var(--border-subtle)]"
           )}
         />
       ))}
@@ -155,18 +187,7 @@ export function HomeClient({
       {/* ============================================================
           A. HERO SECTION — SPLIT BENTO ARCHITECTURE
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-        <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-45" />
-        <TechCircuitCanvas />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/4 h-[380px] w-[580px] -translate-x-1/2 rounded-full bg-[#FF6B2C]/14 blur-[130px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-0 bottom-0 h-[300px] w-[420px] rounded-full bg-[#FFB347]/10 blur-[120px]"
-        />
-
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-transparent">
         <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Brand Identity + Editorial Copy */}
@@ -176,14 +197,14 @@ export function HomeClient({
                 initial={prefersReduced ? false : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="inline-flex items-center gap-3 rounded-full border border-[#FF6B2C]/35 bg-[var(--bg-card)]/90 py-1.5 pr-4 pl-2 shadow-sm backdrop-blur-md"
+                className="inline-flex items-center gap-3 rounded-full border border-[#22D3EE]/45 bg-[var(--bg-card)]/85 py-1.5 pr-4 pl-2 shadow-lg shadow-[#06B6D4]/10 backdrop-blur-xl"
               >
                 {cms.hero.showLogo ? (
-                  <BrandLogo size={28} src={logoUrl} priority className="border-[#FF6B2C]/70" />
+                  <BrandLogo size={28} src={logoUrl} priority className="border-[#22D3EE]/80" />
                 ) : (
-                  <Sparkles className="ml-1.5 h-3.5 w-3.5 text-[#FF6B2C]" />
+                  <Sparkles className="ml-1.5 h-3.5 w-3.5 text-[#22D3EE]" />
                 )}
-                <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#FFB347] uppercase">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#22D3EE] uppercase">
                   {cms.hero.upperLabel}
                 </span>
               </motion.div>
@@ -206,8 +227,8 @@ export function HomeClient({
               </motion.div>
 
               {/* Staggered Mono Tagline Reveal */}
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 font-mono text-sm font-medium tracking-wide text-[#FFB347] sm:text-base lg:justify-start">
-                <span className="text-[#FF6B2C]">//</span>
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 font-mono text-sm font-medium tracking-wide text-[#A855F7] sm:text-base lg:justify-start">
+                <span className="text-[#22D3EE]">//</span>
                 {taglineWords.map((word, idx) => (
                   <motion.span
                     key={`${word}-${idx}`}
@@ -235,9 +256,9 @@ export function HomeClient({
                 initial={prefersReduced ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.45, delay: 0.32 }}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.18em] text-[var(--text-primary)]/90 uppercase"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#8B5CF6]/35 bg-[var(--bg-card)]/75 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.18em] text-[var(--text-primary)] uppercase backdrop-blur-md"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#FF6B2C]" />
+                <MapPin className="h-3.5 w-3.5 text-[#22D3EE]" />
                 {cms.hero.collegeLabel}
               </motion.div>
 
@@ -273,51 +294,53 @@ export function HomeClient({
       </section>
 
       {/* ============================================================
-          B. STATISTICS — COMPACT TELEMETRY STRIP
+          B. STATISTICS — VIBRANT TELEMETRY DECK
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
-        <div className="dot-matrix-bg pointer-events-none absolute inset-0 opacity-45" />
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-8 backdrop-blur-sm">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid divide-y divide-[var(--border-subtle)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            {resolvedStats.map((stat, i) => (
-              <Reveal key={stat.key} delay={i * 0.05} y={10}>
-                <div className="group relative flex flex-col justify-between px-4 py-6 transition hover:bg-[var(--bg-card)]/65 sm:px-6 sm:py-7">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-semibold tracking-widest text-[#FF6B2C] uppercase">
-                      METRIC // 0{i + 1}
-                    </span>
-                    {stat.isSample && (
-                      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-mono text-[9px] text-[#FFB347]">
-                        Sample
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {resolvedStats.map((stat, i) => {
+              const vt = VIBRANT_THEMES[i % VIBRANT_THEMES.length];
+              return (
+                <Reveal key={stat.key} delay={i * 0.05} y={10}>
+                  <SpotlightCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 hover:-translate-y-0.5">
+                    <div
+                      aria-hidden="true"
+                      className={cn("absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r", vt.topBar)}
+                    />
+                    <div className="flex items-center justify-between">
+                      <span className={cn("rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-widest uppercase", vt.pill)}>
+                        METRIC // 0{i + 1}
                       </span>
-                    )}
-                  </div>
-                  <div className="mt-2 font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-                    <AnimatedCounter value={stat.displayValue} suffix={stat.suffix} />
-                  </div>
-                  <p className="mt-1 text-xs font-medium text-[var(--text-secondary)] sm:text-sm">
-                    {stat.label}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
+                      {stat.isSample && (
+                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 font-mono text-[9px] text-[var(--text-secondary)]">
+                          Sample
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-3 font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                      <AnimatedCounter value={stat.displayValue} suffix={stat.suffix} />
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-[var(--text-secondary)] sm:text-sm">
+                      {stat.label}
+                    </p>
+                  </SpotlightCard>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          C. ABOUT IGNITE — ASYMMETRIC EDITORIAL + PILLARS MATRIX
+          C. ABOUT IGNITE — ASYMMETRIC EDITORIAL + VIBRANT PILLARS MATRIX
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] py-12 sm:py-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-0 h-64 w-64 -translate-y-1/2 rounded-full bg-[#FF6B2C]/8 blur-[110px]"
-        />
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-transparent py-12 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
             <Reveal className="lg:col-span-5">
-              <div className="border-l-2 border-[#FF6B2C] pl-4">
-                <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B2C] uppercase">
+              <div className="border-l-2 border-[#22D3EE] pl-4">
+                <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#22D3EE] uppercase">
                   01 / About IGNITE
                 </span>
                 <div className="mt-2.5">
@@ -349,34 +372,40 @@ export function HomeClient({
             </Reveal>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              {cms.intro.pillars.map((pillar, idx) => (
-                <Reveal key={pillar.title} delay={idx * 0.06}>
-                  <SpotlightCard className="group h-full rounded-2xl p-5 hover:-translate-y-0.5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[11px] font-semibold text-[#FF6B2C]">
-                        0{idx + 1} / PILLAR
-                      </span>
-                      <span className="h-1.5 w-6 rounded-full bg-[var(--border-subtle)] transition-colors group-hover:bg-[#FF6B2C]" />
-                    </div>
-                    <h3 className="mt-2.5 font-heading text-lg font-bold text-[var(--text-primary)]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                      {pillar.description}
-                    </p>
-                  </SpotlightCard>
-                </Reveal>
-              ))}
+              {cms.intro.pillars.map((pillar, idx) => {
+                const vt = VIBRANT_THEMES[idx % VIBRANT_THEMES.length];
+                return (
+                  <Reveal key={pillar.title} delay={idx * 0.06}>
+                    <SpotlightCard className="group h-full overflow-hidden rounded-2xl p-5 hover:-translate-y-0.5">
+                      <div
+                        aria-hidden="true"
+                        className={cn("absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r", vt.topBar)}
+                      />
+                      <div className="flex items-center justify-between">
+                        <span className={cn("rounded border px-2 py-0.5 font-mono text-[10px] font-semibold", vt.pill)}>
+                          0{idx + 1} / PILLAR
+                        </span>
+                        <span className={cn("h-2 w-2 rounded-full opacity-80 transition-transform group-hover:scale-150", vt.dot)} />
+                      </div>
+                      <h3 className="mt-3 font-heading text-lg font-bold text-[var(--text-primary)]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                        {pillar.description}
+                      </p>
+                    </SpotlightCard>
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          D. TECHNICAL DOMAINS — 4x2 WING MATRIX
+          D. TECHNICAL DOMAINS — 4x2 VIBRANT WING MATRIX
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-12 sm:py-16">
-        <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-25" />
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-12 backdrop-blur-sm sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -391,15 +420,25 @@ export function HomeClient({
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {cms.domains.map((domain, idx) => {
               const Icon = ICON_MAP[domain.icon] || Code2;
+              const vt = VIBRANT_THEMES[idx % VIBRANT_THEMES.length];
               return (
                 <Reveal key={domain.title} delay={idx * 0.035}>
-                  <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl p-5 hover:-translate-y-1">
+                  <SpotlightCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 hover:-translate-y-1">
+                    <div
+                      aria-hidden="true"
+                      className={cn("absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r", vt.topBar)}
+                    />
                     <div>
                       <div className="flex items-center justify-between">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF6B2C]/35 bg-[#FF6B2C]/12 text-[#FF6B2C] transition duration-300 group-hover:scale-105 group-hover:bg-[#FF6B2C] group-hover:text-white">
+                        <div
+                          className={cn(
+                            "flex h-10 w-10 items-center justify-center rounded-xl border transition duration-300 group-hover:scale-105",
+                            vt.iconBox
+                          )}
+                        >
                           <Icon className="h-5 w-5" />
                         </div>
-                        <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                        <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
                           DOM-0{idx + 1}
                         </span>
                       </div>
@@ -411,10 +450,10 @@ export function HomeClient({
                       </p>
                     </div>
                     <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)]/70 pt-3">
-                      <span className="font-mono text-[10px] font-medium text-[#FFB347]">
+                      <span className={cn("rounded border px-2 py-0.5 font-mono text-[10px] font-medium", vt.pill)}>
                         {domain.tag}
                       </span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B2C]/60 transition-transform group-hover:scale-150 group-hover:bg-[#FF6B2C]" />
+                      <span className={cn("h-1.5 w-1.5 rounded-full transition-transform group-hover:scale-150", vt.dot)} />
                     </div>
                   </SpotlightCard>
                 </Reveal>
@@ -427,8 +466,7 @@ export function HomeClient({
       {/* ============================================================
           E. FEATURED EVENTS — HACKATHON PLATFORM CARDS
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] py-12 sm:py-16">
-        <div className="diagonal-mesh-bg pointer-events-none absolute inset-0" />
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-transparent py-12 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -442,7 +480,7 @@ export function HomeClient({
                   className="btn-ignite-secondary group px-4 py-2 text-xs font-semibold"
                 >
                   View All Events
-                  <ArrowRight className="h-3.5 w-3.5 text-[#FF6B2C] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#22D3EE] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               }
             />
@@ -450,7 +488,7 @@ export function HomeClient({
 
           {featuredEvents.length === 0 ? (
             <div className="ignite-card mt-7 rounded-2xl p-8 text-center">
-              <Calendar className="mx-auto h-9 w-9 text-[#FF6B2C]" />
+              <Calendar className="mx-auto h-9 w-9 text-[#22D3EE]" />
               <p className="mt-2.5 font-heading text-lg font-semibold text-[var(--text-primary)]">
                 Upcoming events are being scheduled
               </p>
@@ -472,8 +510,8 @@ export function HomeClient({
               {featuredEvents.map((ev, idx) => (
                 <Reveal key={ev.id} delay={idx * 0.06}>
                   <SpotlightCard className="group flex h-full flex-col overflow-hidden rounded-2xl hover:-translate-y-1">
-                    <div className="dark-surface relative h-40 overflow-hidden bg-gradient-to-br from-[#192536] via-[#121C2A] to-[#080B12] p-4">
-                      <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-30" />
+                    <div className="dark-surface relative h-40 overflow-hidden bg-gradient-to-br from-[#172347] via-[#0F1734] to-[#050814] p-4">
+                      <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-35" />
                       {ev.bannerUrl && (
                         <img
                           src={ev.bannerUrl}
@@ -482,15 +520,15 @@ export function HomeClient({
                         />
                       )}
                       <div className="relative flex items-center justify-between gap-2">
-                        <span className="keep-white rounded-full border border-[#FF6B2C]/45 bg-[#080B12]/85 px-3 py-1 font-mono text-[10px] font-semibold text-[#FFB347] backdrop-blur-md">
+                        <span className="keep-white rounded-full border border-[#22D3EE]/50 bg-[#050814]/85 px-3 py-1 font-mono text-[10px] font-semibold text-[#22D3EE] backdrop-blur-md">
                           {ev.category.name}
                         </span>
                         <span
                           className={cn(
                             "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold backdrop-blur-md",
                             ev.registrationOpen
-                              ? "border border-[#22C55E]/40 bg-[#080B12]/85 text-[#22C55E]"
-                              : "border border-[#263548] bg-[#080B12]/85 text-[#CBD5E1]"
+                              ? "border border-[#22C55E]/40 bg-[#050814]/85 text-[#22C55E]"
+                              : "border border-[#253559] bg-[#050814]/85 text-[#CBD5E1]"
                           )}
                         >
                           {ev.registrationOpen && (
@@ -503,8 +541,8 @@ export function HomeClient({
                         </span>
                       </div>
                       <div className="relative mt-10">
-                        <span className="keep-white inline-flex items-center gap-1.5 rounded-md bg-[#080B12]/80 px-2.5 py-1 font-mono text-[11px] text-[#E2E8F0] backdrop-blur-md">
-                          <Calendar className="h-3 w-3 text-[#FF6B2C]" />
+                        <span className="keep-white inline-flex items-center gap-1.5 rounded-md border border-[#8B5CF6]/35 bg-[#050814]/85 px-2.5 py-1 font-mono text-[11px] text-[#E2E8F0] backdrop-blur-md">
+                          <Calendar className="h-3 w-3 text-[#22D3EE]" />
                           {formatDate(ev.startDate, true)}
                         </span>
                       </div>
@@ -512,14 +550,14 @@ export function HomeClient({
 
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
-                        <h3 className="font-heading text-lg font-bold text-[var(--text-primary)] transition group-hover:text-[#FF6B2C] sm:text-xl">
+                        <h3 className="font-heading text-lg font-bold text-[var(--text-primary)] transition group-hover:text-[#22D3EE] sm:text-xl">
                           {ev.title}
                         </h3>
                         <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
                           {ev.summary}
                         </p>
                         <p className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#FFB347]" />
+                          <MapPin className="h-3.5 w-3.5 shrink-0 text-[#A855F7]" />
                           <span className="truncate">{ev.venue}</span>
                         </p>
                       </div>
@@ -552,11 +590,7 @@ export function HomeClient({
       {/* ============================================================
           F. PROJECT SHOWCASE — ADAPTIVE DEVELOPER PORTFOLIO
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-12 sm:py-16">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-0 h-72 w-72 -translate-y-1/2 rounded-full bg-[#FF6B2C]/8 blur-[120px]"
-        />
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-12 backdrop-blur-sm sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -570,7 +604,7 @@ export function HomeClient({
                   className="btn-ignite-secondary group px-4 py-2 text-xs font-semibold"
                 >
                   Explore Project Gallery
-                  <ArrowRight className="h-3.5 w-3.5 text-[#FF6B2C] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#22D3EE] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               }
             />
@@ -578,7 +612,7 @@ export function HomeClient({
 
           {featuredProjects.length === 0 ? (
             <div className="ignite-card mt-7 rounded-2xl p-8 text-center">
-              <Code2 className="mx-auto h-9 w-9 text-[#FF6B2C]" />
+              <Code2 className="mx-auto h-9 w-9 text-[#22D3EE]" />
               <h3 className="mt-3 font-heading text-lg font-semibold text-[var(--text-primary)]">
                 Student Project Showcase Ready for Submissions
               </h3>
@@ -590,7 +624,6 @@ export function HomeClient({
               </Link>
             </div>
           ) : featuredProjects.length === 1 ? (
-            /* Single Featured Spotlight — Eliminates 2-column empty void! */
             (() => {
               const proj = featuredProjects[0];
               const stack = safeJsonParse<string[]>(proj.techStack, []);
@@ -599,19 +632,23 @@ export function HomeClient({
               return (
                 <Reveal className="mt-7">
                   <SpotlightCard className="group grid overflow-hidden rounded-2xl lg:grid-cols-12">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[2.5px] bg-gradient-to-r from-[#06B6D4] via-[#A855F7] to-[#EC4899]"
+                    />
                     {/* Visual Browser Frame Showcase */}
-                    <div className="dark-surface relative border-b border-[var(--border-subtle)] bg-gradient-to-br from-[#192536] via-[#0D1420] to-[#080B12] p-4 sm:p-6 lg:col-span-6 lg:border-r lg:border-b-0">
-                      <div className="overflow-hidden rounded-xl border border-[#263548] bg-[#080B12] shadow-2xl">
-                        <div className="flex items-center justify-between gap-2 border-b border-[#1E293B] bg-[#0F172A] px-3 py-2">
+                    <div className="dark-surface relative border-b border-[var(--border-subtle)] bg-gradient-to-br from-[#172347] via-[#0B1126] to-[#050814] p-4 sm:p-6 lg:col-span-6 lg:border-r lg:border-b-0">
+                      <div className="overflow-hidden rounded-xl border border-[#253559] bg-[#050814] shadow-2xl">
+                        <div className="flex items-center justify-between gap-2 border-b border-[#1E2949] bg-[#0D1530] px-3 py-2">
                           <div className="flex shrink-0 items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-[#EF4444]/80" />
-                            <span className="h-2 w-2 rounded-full bg-[#F59E0B]/80" />
-                            <span className="h-2 w-2 rounded-full bg-[#22C55E]/80" />
+                            <span className="h-2 w-2 rounded-full bg-[#EF4444]/85" />
+                            <span className="h-2 w-2 rounded-full bg-[#F59E0B]/85" />
+                            <span className="h-2 w-2 rounded-full bg-[#22C55E]/85" />
                           </div>
                           <span className="truncate font-mono text-[10px] text-[#94A3B8]">
                             {proj.liveDemoUrl ? proj.liveDemoUrl.replace(/^https?:\/\//, "") : proj.slug}
                           </span>
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#22C55E]" />
+                          <span className="h-2 w-2 shrink-0 rounded-full bg-[#22D3EE]" />
                         </div>
                         <div className="relative aspect-[16/10] w-full overflow-hidden">
                           {proj.thumbnailUrl ? (
@@ -621,8 +658,8 @@ export function HomeClient({
                               className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                             />
                           ) : (
-                            <div className="flex h-full items-center justify-center bg-[#080B12]">
-                              <Code2 className="h-12 w-12 text-[#FF6B2C]" />
+                            <div className="flex h-full items-center justify-center bg-[#050814]">
+                              <Code2 className="h-12 w-12 text-[#22D3EE]" />
                             </div>
                           )}
                         </div>
@@ -633,15 +670,15 @@ export function HomeClient({
                     <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-6">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/12 px-3 py-1 font-mono text-[11px] font-semibold text-[#FF6B2C]">
+                          <span className="rounded-full border border-[#06B6D4]/45 bg-gradient-to-r from-[#06B6D4]/15 to-[#8B5CF6]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[#22D3EE]">
                             {proj.category}
                           </span>
-                          <span className="font-mono text-[11px] text-[#FFB347]">
+                          <span className="rounded-full border border-[#EC4899]/40 bg-[#EC4899]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#F472B6]">
                             FEATURED BUILD
                           </span>
                         </div>
                         <Link href={`/projects/${proj.slug}`}>
-                          <h3 className="mt-4 font-heading text-2xl font-bold text-[var(--text-primary)] transition group-hover:text-[#FF6B2C] sm:text-3xl">
+                          <h3 className="mt-4 font-heading text-2xl font-bold text-[var(--text-primary)] transition group-hover:text-[#22D3EE] sm:text-3xl">
                             {proj.title}
                           </h3>
                         </Link>
@@ -657,7 +694,7 @@ export function HomeClient({
                             {stack.slice(0, 6).map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)]"
+                                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)]/85 px-2.5 py-1 font-mono text-[11px] text-[var(--text-primary)]"
                               >
                                 {tech}
                               </span>
@@ -696,7 +733,7 @@ export function HomeClient({
                           )}
                           <Link
                             href={`/projects/${proj.slug}`}
-                            className="inline-flex items-center gap-1 px-2 py-2 font-mono text-xs font-semibold text-[#FFB347] hover:text-[#FF6B2C]"
+                            className="inline-flex items-center gap-1 px-2 py-2 font-mono text-xs font-semibold text-[#A855F7] hover:text-[#22D3EE]"
                           >
                             Case Study <ArrowRight className="h-3.5 w-3.5" />
                           </Link>
@@ -722,25 +759,25 @@ export function HomeClient({
                   <Reveal key={proj.id} delay={idx * 0.06}>
                     <SpotlightCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl hover:-translate-y-1">
                       <div>
-                        <div className="relative h-44 bg-gradient-to-br from-[#192536] to-[#080B12] p-3.5">
+                        <div className="dark-surface relative h-44 bg-gradient-to-br from-[#172347] to-[#050814] p-3.5">
                           {proj.thumbnailUrl ? (
                             <img
                               src={proj.thumbnailUrl}
                               alt={proj.title}
-                              className="h-full w-full rounded-xl border border-[#263548]/70 object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                              className="h-full w-full rounded-xl border border-[#253559] object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                             />
                           ) : (
-                            <div className="flex h-full items-center justify-center rounded-xl border border-[#263548]/60 bg-[#080B12]/50">
-                              <Code2 className="h-9 w-9 text-[#FF6B2C]" />
+                            <div className="flex h-full items-center justify-center rounded-xl border border-[#253559] bg-[#050814]/50">
+                              <Code2 className="h-9 w-9 text-[#22D3EE]" />
                             </div>
                           )}
                         </div>
                         <div className="p-5 pb-0">
-                          <span className="font-mono text-[11px] font-semibold text-[#FFB347]">
+                          <span className="font-mono text-[11px] font-semibold text-[#A855F7]">
                             {proj.category}
                           </span>
                           <Link href={`/projects/${proj.slug}`}>
-                            <h3 className="mt-1.5 font-heading text-lg font-bold text-[var(--text-primary)] transition group-hover:text-[#FF6B2C] sm:text-xl">
+                            <h3 className="mt-1.5 font-heading text-lg font-bold text-[var(--text-primary)] transition group-hover:text-[#22D3EE] sm:text-xl">
                               {proj.title}
                             </h3>
                           </Link>
@@ -770,7 +807,7 @@ export function HomeClient({
                               href={proj.githubUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                              className="text-[var(--text-secondary)] transition hover:text-[#22D3EE]"
                               aria-label="GitHub Repository"
                             >
                               <Github className="h-4 w-4" />
@@ -781,7 +818,7 @@ export function HomeClient({
                               href={proj.liveDemoUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[#FFB347] transition hover:text-[#FF6B2C]"
+                              className="text-[#A855F7] transition hover:text-[#22D3EE]"
                               aria-label="Live Demo"
                             >
                               <ExternalLink className="h-4 w-4" />
@@ -801,8 +838,7 @@ export function HomeClient({
       {/* ============================================================
           G. LEARNING HUB PREVIEW — STRUCTURED TRACKS
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-primary)] py-12 sm:py-16">
-        <div className="dot-matrix-bg pointer-events-none absolute inset-0 opacity-30" />
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-transparent py-12 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -816,49 +852,61 @@ export function HomeClient({
                   className="btn-ignite-secondary group px-4 py-2 text-xs font-semibold"
                 >
                   Browse All Roadmaps
-                  <ArrowRight className="h-3.5 w-3.5 text-[#FF6B2C] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#22D3EE] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               }
             />
           </Reveal>
 
           <div className="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {learningResources.map((res, idx) => (
-              <Reveal key={res.id} delay={idx * 0.04}>
-                <Link href={`/learning-hub/${res.slug}`} className="block h-full">
-                  <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl p-5 hover:-translate-y-1">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-md border border-[#FF6B2C]/30 bg-[#FF6B2C]/12 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#FF6B2C]">
-                          <Layers className="h-3 w-3" />
-                          {res.category.name}
+            {learningResources.map((res, idx) => {
+              const vt = VIBRANT_THEMES[idx % VIBRANT_THEMES.length];
+              return (
+                <Reveal key={res.id} delay={idx * 0.04}>
+                  <Link href={`/learning-hub/${res.slug}`} className="block h-full">
+                    <SpotlightCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 hover:-translate-y-1">
+                      <div
+                        aria-hidden="true"
+                        className={cn("absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r", vt.topBar)}
+                      />
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 font-mono text-[10.5px] font-semibold",
+                              vt.pill
+                            )}
+                          >
+                            <Layers className="h-3 w-3" />
+                            {res.category.name}
+                          </span>
+                          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                            <DifficultyBars level={res.difficulty} />
+                            {res.difficulty}
+                          </span>
+                        </div>
+                        <h3 className="mt-3.5 font-heading text-base font-bold text-[var(--text-primary)] transition group-hover:text-[#22D3EE] sm:text-lg">
+                          {res.title}
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                          {res.description}
+                        </p>
+                      </div>
+                      <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-secondary)]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <BookOpen className="h-3.5 w-3.5 text-[#A855F7]" />
+                          {res.resourceType.replace("_", " ")}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-secondary)]">
-                          <DifficultyBars level={res.difficulty} />
-                          {res.difficulty}
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3 w-3 text-[#22D3EE]" />
+                          {res.estimatedTime || "Self-paced"}
                         </span>
                       </div>
-                      <h3 className="mt-3.5 font-heading text-base font-bold text-[var(--text-primary)] transition group-hover:text-[#FF6B2C] sm:text-lg">
-                        {res.title}
-                      </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-                        {res.description}
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-secondary)]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <BookOpen className="h-3.5 w-3.5 text-[#FFB347]" />
-                        {res.resourceType.replace("_", " ")}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3 w-3 text-[#FF6B2C]" />
-                        {res.estimatedTime || "Self-paced"}
-                      </span>
-                    </div>
-                  </SpotlightCard>
-                </Link>
-              </Reveal>
-            ))}
+                    </SpotlightCard>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -866,7 +914,7 @@ export function HomeClient({
       {/* ============================================================
           H. TEAM PREVIEW — LEADERSHIP & MENTORSHIP CARDS
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] py-12 sm:py-16">
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-12 backdrop-blur-sm sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -880,7 +928,7 @@ export function HomeClient({
                   className="btn-ignite-secondary group px-4 py-2 text-xs font-semibold"
                 >
                   View Full Directory
-                  <ArrowRight className="h-3.5 w-3.5 text-[#FF6B2C] transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 text-[#22D3EE] transition-transform group-hover:translate-x-0.5" />
                 </Link>
               }
             />
@@ -888,7 +936,7 @@ export function HomeClient({
 
           {teamPreview.length === 0 ? (
             <div className="ignite-card mt-7 rounded-2xl p-8 text-center">
-              <Users className="mx-auto h-9 w-9 text-[#FF6B2C]" />
+              <Users className="mx-auto h-9 w-9 text-[#22D3EE]" />
               <h3 className="mt-3 font-heading text-lg font-semibold text-[var(--text-primary)]">
                 Team Profiles Managed by Administrators
               </h3>
@@ -901,66 +949,73 @@ export function HomeClient({
             </div>
           ) : (
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {teamPreview.map((member, idx) => (
-                <Reveal key={member.id} delay={idx * 0.05}>
-                  <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl p-5 text-center hover:-translate-y-1">
-                    <div>
-                      <div className="mx-auto h-22 w-22 rounded-full border border-[#FF6B2C]/40 bg-gradient-to-br from-[#FF6B2C]/25 to-transparent p-1 transition duration-300 group-hover:border-[#FF6B2C]">
-                        <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
-                          {member.photoUrl ? (
-                            <img
-                              src={member.photoUrl}
-                              alt={member.name}
-                              className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                            />
-                          ) : (
-                            <div className="flex h-full w-full items-center justify-center font-heading text-xl font-bold text-[#FFB347]">
-                              {member.name.slice(0, 2).toUpperCase()}
-                            </div>
+              {teamPreview.map((member, idx) => {
+                const vt = VIBRANT_THEMES[idx % VIBRANT_THEMES.length];
+                return (
+                  <Reveal key={member.id} delay={idx * 0.05}>
+                    <SpotlightCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 text-center hover:-translate-y-1">
+                      <div
+                        aria-hidden="true"
+                        className={cn("absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r", vt.topBar)}
+                      />
+                      <div>
+                        <div className="mx-auto h-22 w-22 rounded-full border border-[#22D3EE]/45 bg-gradient-to-br from-[#06B6D4]/25 via-[#8B5CF6]/20 to-transparent p-1 transition duration-300 group-hover:border-[#A855F7]">
+                          <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                            {member.photoUrl ? (
+                              <img
+                                src={member.photoUrl}
+                                alt={member.name}
+                                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center font-heading text-xl font-bold text-[#22D3EE]">
+                                {member.name.slice(0, 2).toUpperCase()}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <h3 className="mt-3.5 font-heading text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                          {member.name}
+                        </h3>
+                        <p className="mt-0.5 font-mono text-[11px] font-medium text-[#22D3EE]">
+                          {member.designation}
+                        </p>
+                        {member.department && (
+                          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                            {member.department}
+                          </p>
+                        )}
+                      </div>
+                      {(member.githubUrl || member.linkedinUrl) && (
+                        <div className="mt-4 flex justify-center gap-2.5 border-t border-[var(--border-subtle)] pt-3">
+                          {member.githubUrl && (
+                            <a
+                              href={member.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`${member.name} GitHub`}
+                              className="text-[var(--text-secondary)] transition hover:text-[#22D3EE]"
+                            >
+                              <Github className="h-4 w-4" />
+                            </a>
+                          )}
+                          {member.linkedinUrl && (
+                            <a
+                              href={member.linkedinUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`${member.name} LinkedIn`}
+                              className="text-[var(--text-secondary)] transition hover:text-[#A855F7]"
+                            >
+                              <Linkedin className="h-4 w-4" />
+                            </a>
                           )}
                         </div>
-                      </div>
-                      <h3 className="mt-3.5 font-heading text-base font-bold text-[var(--text-primary)] sm:text-lg">
-                        {member.name}
-                      </h3>
-                      <p className="mt-0.5 font-mono text-[11px] font-medium text-[#FF6B2C]">
-                        {member.designation}
-                      </p>
-                      {member.department && (
-                        <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                          {member.department}
-                        </p>
                       )}
-                    </div>
-                    {(member.githubUrl || member.linkedinUrl) && (
-                      <div className="mt-4 flex justify-center gap-2.5 border-t border-[var(--border-subtle)] pt-3">
-                        {member.githubUrl && (
-                          <a
-                            href={member.githubUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`${member.name} GitHub`}
-                            className="text-[var(--text-secondary)] transition hover:text-[#FF6B2C]"
-                          >
-                            <Github className="h-4 w-4" />
-                          </a>
-                        )}
-                        {member.linkedinUrl && (
-                          <a
-                            href={member.linkedinUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`${member.name} LinkedIn`}
-                            className="text-[var(--text-secondary)] transition hover:text-[#FF6B2C]"
-                          >
-                            <Linkedin className="h-4 w-4" />
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </SpotlightCard>
-                </Reveal>
-              ))}
+                    </SpotlightCard>
+                  </Reveal>
+                );
+              })}
             </div>
           )}
         </div>
@@ -969,23 +1024,27 @@ export function HomeClient({
       {/* ============================================================
           I. FINAL JOIN IGNITE COMMAND BANNER
       ============================================================ */}
-      <section className="relative bg-[var(--bg-primary)] py-12 sm:py-16">
+      <section className="relative bg-transparent py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="dark-surface relative overflow-hidden rounded-3xl border border-[#263548] bg-[#0B101C] px-6 py-12 text-center shadow-2xl sm:px-12 sm:py-14">
+            <div className="dark-surface relative overflow-hidden rounded-3xl border border-[#2A3B66] bg-[#070C1D]/92 px-6 py-12 text-center shadow-2xl backdrop-blur-2xl sm:px-12 sm:py-14">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#06B6D4] via-[#A855F7] to-[#EC4899]"
+              />
               <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-35" />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[520px] -translate-x-1/2 rounded-full bg-[#FF6B2C]/22 blur-[120px]"
+                className="pointer-events-none absolute -top-24 left-1/3 h-72 w-[480px] -translate-x-1/2 rounded-full bg-[#06B6D4]/22 blur-[120px]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute right-10 -bottom-24 h-56 w-72 rounded-full bg-[#FFB347]/15 blur-[100px]"
+                className="pointer-events-none absolute right-10 -bottom-24 h-64 w-80 rounded-full bg-[#EC4899]/20 blur-[110px]"
               />
 
               <div className="relative mx-auto max-w-3xl">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/12 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-widest text-[#FFB347] uppercase">
-                  <Sparkles className="h-3.5 w-3.5 text-[#FF6B2C]" />
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/45 bg-gradient-to-r from-[#06B6D4]/15 to-[#8B5CF6]/15 px-3.5 py-1 font-mono text-[11px] font-semibold tracking-widest text-[#22D3EE] uppercase">
+                  <Sparkles className="h-3.5 w-3.5 text-[#EC4899]" />
                   IGNITE TECHNICAL &amp; INNOVATION CLUB
                 </span>
                 <div className="mt-4">
@@ -995,7 +1054,7 @@ export function HomeClient({
                     </h2>
                   </CyberHeadingDecor>
                 </div>
-                <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[#A1AFC0] sm:text-base">
+                <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[#CBD5E1] sm:text-base">
                   {cms.cta.supportingText}
                 </p>
                 <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
@@ -1008,7 +1067,7 @@ export function HomeClient({
                   </Link>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#263548] bg-[#121C2A]/90 px-7 py-3.5 text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase transition hover:-translate-y-0.5 hover:border-[#FF6B2C]/60 sm:text-sm"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#2A3B66] bg-[#101935]/90 px-7 py-3.5 text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase transition hover:-translate-y-0.5 hover:border-[#22D3EE]/60 sm:text-sm"
                   >
                     Partner With Us
                   </Link>

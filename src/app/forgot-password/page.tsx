@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Loader2, Mail, ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { GlobalAnimatedBackdrop } from "@/components/GlobalAnimatedBackdrop";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -37,7 +38,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="relative flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-4 py-10">
-      <div className="tech-grid-bg pointer-events-none fixed inset-0 opacity-35" />
+      <GlobalAnimatedBackdrop />
       <div className="fixed top-4 right-4 z-20">
         <ThemeToggle />
       </div>

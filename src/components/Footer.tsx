@@ -20,7 +20,7 @@ export function Footer({ settings }: FooterProps) {
   const socials = settings.socialLinks || {};
 
   return (
-    <footer className="relative border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]">
+    <footer className="relative z-10 border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/80 backdrop-blur-xl">
       {/* Subtle Top Orange Gradient Accent */}
       <div
         aria-hidden="true"

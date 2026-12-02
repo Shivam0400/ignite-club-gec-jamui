@@ -189,7 +189,7 @@ export function EventsExplorer({
                         {pct !== null && (
                           <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FFB347]"
+                              className="h-full rounded-full bg-gradient-to-r from-[#06B6D4] via-[#8B5CF6] to-[#EC4899]"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
