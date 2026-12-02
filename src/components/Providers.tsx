@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { MotionConfig, AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, AlertCircle, Info, X } from "lucide-react";
+import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 
 type ToastType = "success" | "error" | "info";
 type ThemeMode = "dark" | "light";
@@ -80,6 +81,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
         <ToastContext.Provider value={{ toast }}>
           {children}
+          <PwaInstallPrompt />
           <div
             aria-live="polite"
             className="fixed bottom-4 right-4 z-[100] flex w-full max-w-sm flex-col gap-2 px-4 sm:px-0"

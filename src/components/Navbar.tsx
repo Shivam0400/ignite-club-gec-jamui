@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight, ShieldCheck, LayoutDashboard } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { InstallAppButton } from "@/components/PwaInstallPrompt";
 import { NavigationProgress, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 import { isAdminPortalRole } from "@/lib/rbac";
@@ -140,6 +141,7 @@ export function Navbar({
 
           {/* Right Actions + Theme Toggle */}
           <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <InstallAppButton />
             <ThemeToggle />
             {user ? (
               <>
@@ -248,6 +250,7 @@ export function Navbar({
                       </Link>
                     </div>
                   )}
+                  <InstallAppButton className="w-full py-2.5 text-sm" />
                 </div>
               </div>
             </motion.div>
