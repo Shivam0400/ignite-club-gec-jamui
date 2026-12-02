@@ -2,12 +2,24 @@ import type { Metadata } from "next";
 import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Privacy Policy for IGNITE Technical & Innovation Club at Government Engineering College, Jamui.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Legal & Data Governance"
         title="Privacy"

@@ -20,15 +20,22 @@ import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal, SectionHeader, SpotlightCard } from "@/components/MotionPrimitives";
 import { DEFAULT_ABOUT_CMS, type AboutCmsContent } from "@/lib/cms-defaults";
 import { getCachedAboutData } from "@/lib/public-cache";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About IGNITE",
   description:
     "Learn about IGNITE Technical & Innovation Club at Government Engineering College, Jamui — our mission, vision, values, technical domains, and institution.",
-};
+  path: "/about",
+  keywords: [
+    "About IGNITE GEC Jamui",
+    "GEC Jamui coding club",
+    "Government Engineering College Jamui Bihar",
+  ],
+});
 
 export default async function AboutPage() {
   const [settings, { aboutPage, facultyCoordinators }] = await Promise.all([
@@ -55,6 +62,12 @@ export default async function AboutPage() {
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About IGNITE", path: "/about" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="About Our Community"
         title={settings.clubName}

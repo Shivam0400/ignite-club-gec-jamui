@@ -4,12 +4,15 @@ import { ArrowRight, CheckCircle2, Code2, Rocket, ShieldCheck, Users } from "luc
 import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Join IGNITE",
   description:
     "Become a member of IGNITE Technical & Innovation Club at Government Engineering College, Jamui.",
-};
+  path: "/join",
+  keywords: ["Join IGNITE GEC Jamui", "IGNITE membership registration"],
+});
 
 export default function JoinPage() {
   const benefits = [
@@ -37,6 +40,12 @@ export default function JoinPage() {
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Join IGNITE", path: "/join" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Membership — Government Engineering College, Jamui"
         title="Join IGNITE Technical &"

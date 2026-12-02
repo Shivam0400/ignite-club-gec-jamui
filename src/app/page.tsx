@@ -1,10 +1,18 @@
+import type { Metadata } from "next";
 import { PublicShell } from "@/components/PublicShell";
 import { HomeClient } from "@/components/HomeClient";
 import { DEFAULT_HOME_CMS, type HomeCmsContent } from "@/lib/cms-defaults";
 import { getCachedHomeData, getCachedSiteSettings } from "@/lib/public-cache";
+import { canonicalUrl } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: canonicalUrl("/"),
+  },
+};
 
 export default async function HomePage() {
   const [settings, data] = await Promise.all([getCachedSiteSettings(), getCachedHomeData()]);

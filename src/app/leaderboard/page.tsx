@@ -4,14 +4,17 @@ import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SpotlightCard } from "@/components/MotionPrimitives";
 import { getCachedLeaderboardData } from "@/lib/public-cache";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Leaderboard",
   description:
     "Coding competition, hackathon, project contribution, and club participation leaderboard for IGNITE Technical & Innovation Club.",
-};
+  path: "/leaderboard",
+  keywords: ["IGNITE leaderboard", "GEC Jamui top coders"],
+});
 
 export default async function LeaderboardPage() {
   const { entries, rules } = await getCachedLeaderboardData();
@@ -49,6 +52,12 @@ export default async function LeaderboardPage() {
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Leaderboard", path: "/leaderboard" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Merit & Contributions"
         title="Coding & Contribution"

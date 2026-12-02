@@ -4,14 +4,22 @@ import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { EventsExplorer } from "@/components/EventsExplorer";
 import { getCachedEventsData } from "@/lib/public-cache";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Events & Hackathons",
   description:
     "Discover hackathons, coding competitions, technical workshops, and seminars by IGNITE Technical & Innovation Club at GEC Jamui.",
-};
+  path: "/events",
+  keywords: [
+    "GEC Jamui hackathon",
+    "IGNITE Club events",
+    "coding contest GEC Jamui",
+    "technical workshops Jamui",
+  ],
+});
 
 export default async function EventsPage() {
   const { events, categories } = await getCachedEventsData();
@@ -19,6 +27,12 @@ export default async function EventsPage() {
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Events & Hackathons", path: "/events" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Events & Programs"
         title="Hackathons, Workshops &"

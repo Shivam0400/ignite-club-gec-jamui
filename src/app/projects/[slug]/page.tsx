@@ -1,12 +1,45 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BookText, ExternalLink, Github, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  canonicalUrl,
+  getSiteUrl,
+  JsonLdScript,
+} from "@/lib/seo";
 import { formatDate, safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = await prisma.project.findFirst({
+    where: { slug, deletedAt: null, published: true, status: "APPROVED" },
+    select: { title: true, shortDescription: true, category: true, thumbnailUrl: true, techStack: true },
+  });
+
+  if (!project) {
+    return { title: "Project Not Found", robots: { index: false, follow: false } };
+  }
+
+  const stack = safeJsonParse<string[]>(project.techStack, []);
+  return buildPageMetadata({
+    title: project.title,
+    description: project.shortDescription.replace(/\s+/g, " ").trim().slice(0, 160),
+    path: `/projects/${slug}`,
+    image: project.thumbnailUrl || undefined,
+    keywords: [project.title, project.category, ...stack.slice(0, 5), "IGNITE GEC Jamui project"],
+  });
+}
 
 export default async function ProjectDetailPage({
   params,
@@ -35,9 +68,44 @@ export default async function ProjectDetailPage({
     project.contributors,
     []
   );
+  const siteUrl = getSiteUrl();
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.shortDescription,
+    url: canonicalUrl(`/projects/${project.slug}`),
+    ...(project.thumbnailUrl
+      ? {
+          image: project.thumbnailUrl.startsWith("http")
+            ? project.thumbnailUrl
+            : `${siteUrl}${project.thumbnailUrl}`,
+        }
+      : {}),
+    keywords: [project.category, ...stack].join(", "),
+    datePublished: project.submittedAt.toISOString(),
+    creator: {
+      "@type": "Person",
+      name: project.author?.profile?.fullName || "IGNITE Member",
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "IGNITE Technical & Innovation Club — GEC Jamui",
+    },
+    ...(project.liveDemoUrl ? { sameAs: project.liveDemoUrl } : {}),
+  };
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
+      />
+      <JsonLdScript data={projectJsonLd} />
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href="/projects"

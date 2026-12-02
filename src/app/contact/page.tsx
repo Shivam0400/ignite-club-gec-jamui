@@ -4,20 +4,29 @@ import { PublicShell, getSiteSettings } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { ContactForm } from "@/components/ContactForm";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
     "Reach out to IGNITE Technical & Innovation Club at Government Engineering College, Jamui for partnerships, sponsorships, events, and support.",
-};
+  path: "/contact",
+  keywords: ["Contact IGNITE GEC Jamui", "GEC Jamui club email"],
+});
 
 export default async function ContactPage() {
   const settings = await getSiteSettings();
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Get In Touch"
         title="Contact"

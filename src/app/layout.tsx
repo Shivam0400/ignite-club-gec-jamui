@@ -3,6 +3,7 @@ import { Orbitron, Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { getCachedSiteSettings } from "@/lib/public-cache";
+import { buildOrganizationJsonLd, getSiteUrl, JsonLdScript } from "@/lib/seo";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -26,32 +27,64 @@ const jetbrainsMono = JetBrains_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getCachedSiteSettings();
-  const title = settings.siteTitle;
-  const description = settings.seoDescription;
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const title =
+    settings.siteTitle ||
+    "IGNITE Club GEC Jamui | IGNITE Technical & Innovation Club — Government Engineering College, Jamui";
+  const description =
+    settings.seoDescription ||
+    "Official website of IGNITE Club GEC Jamui (IGNITE Technical & Innovation Club) at Government Engineering College, Jamui, Bihar — coding events, hackathons, student projects, learning roadmaps, and leadership directory.";
+  const appUrl = getSiteUrl();
 
   return {
     metadataBase: new URL(appUrl),
     title: {
       default: title,
-      template: "%s | IGNITE — GEC Jamui",
+      template: "%s | IGNITE Club GEC Jamui",
     },
     description,
+    applicationName: "IGNITE Club GEC Jamui",
+    authors: [{ name: "IGNITE Technical & Innovation Club, GEC Jamui", url: appUrl }],
+    creator: "IGNITE Technical & Innovation Club — GEC Jamui",
+    publisher: "Government Engineering College, Jamui",
+    category: "Technology & Student Developer Community",
     keywords: [
+      "ignite club gec jamui",
+      "IGNITE Club GEC Jamui",
       "IGNITE Technical & Innovation Club",
+      "GEC Jamui coding club",
+      "GEC Jamui technical club",
       "Government Engineering College Jamui",
       "GEC Jamui",
-      "Coding Club",
-      "Hackathons",
-      "Student Developer Community",
-      "Bihar Engineering",
+      "GEC Jamui hackathons",
+      "Student Developer Community Bihar",
+      "Engineering Club Bihar",
     ],
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
+    },
     openGraph: {
       title,
       description,
+      url: appUrl,
       type: "website",
-      siteName: "IGNITE Technical & Innovation Club",
-      images: [{ url: "/images/ignite-logo.jpg", width: 1024, height: 1024, alt: "IGNITE Logo" }],
+      locale: "en_IN",
+      siteName: "IGNITE Club GEC Jamui",
+      images: [
+        {
+          url: "/images/ignite-logo.jpg",
+          width: 1024,
+          height: 1024,
+          alt: "IGNITE Club GEC Jamui Official Logo",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -63,6 +96,13 @@ export async function generateMetadata(): Promise<Metadata> {
       icon: "/icon.png",
       apple: "/apple-touch-icon.png",
     },
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? {
+          verification: {
+            google: process.env.GOOGLE_SITE_VERIFICATION,
+          },
+        }
+      : {}),
   };
 }
 
@@ -77,11 +117,14 @@ const THEME_INIT_SCRIPT = `
 })();
 `;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = await getCachedSiteSettings();
+  const orgJsonLd = buildOrganizationJsonLd(settings);
+
   return (
     <html
       lang="en"
@@ -90,8 +133,9 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <JsonLdScript data={orgJsonLd} />
       </head>
-      <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased transition-colors duration-300 selection:bg-[#FF6B2C]/30 selection:text-white">
+      <body className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased transition-colors duration-300 selection:bg-[#06B6D4]/30 selection:text-white">
         <Providers>{children}</Providers>
       </body>
     </html>

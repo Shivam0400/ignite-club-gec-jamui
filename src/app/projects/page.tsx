@@ -4,20 +4,33 @@ import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { ProjectsExplorer } from "@/components/ProjectsExplorer";
 import { getCachedProjectsData } from "@/lib/public-cache";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Projects Showcase",
   description:
     "Explore student-built web apps, AI/ML models, IoT prototypes, and open-source projects from IGNITE Technical & Innovation Club at GEC Jamui.",
-};
+  path: "/projects",
+  keywords: [
+    "GEC Jamui student projects",
+    "IGNITE projects showcase",
+    "engineering student builds Jamui",
+  ],
+});
 
 export default async function ProjectsPage() {
   const projects = await getCachedProjectsData();
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects Showcase", path: "/projects" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Developer Portfolio"
         title="Student Projects"

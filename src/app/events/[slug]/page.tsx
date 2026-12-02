@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Calendar, Clock, MapPin, Trophy, Users, ShieldAlert } from "lucide-react";
@@ -6,9 +7,45 @@ import { getCurrentUser } from "@/lib/auth";
 import { PublicShell } from "@/components/PublicShell";
 import { EventRegistrationBox } from "@/components/EventRegistrationBox";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  canonicalUrl,
+  getSiteUrl,
+  JsonLdScript,
+} from "@/lib/seo";
 import { formatDate, safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const event = await prisma.event.findFirst({
+    where: { slug, deletedAt: null, published: true },
+    select: {
+      title: true,
+      description: true,
+      bannerUrl: true,
+      category: { select: { name: true } },
+    },
+  });
+
+  if (!event) {
+    return { title: "Event Not Found", robots: { index: false, follow: false } };
+  }
+
+  return buildPageMetadata({
+    title: event.title,
+    description: event.description.replace(/\s+/g, " ").trim().slice(0, 160),
+    path: `/events/${slug}`,
+    image: event.bannerUrl || undefined,
+    keywords: [event.title, event.category.name, "IGNITE event GEC Jamui"],
+  });
+}
 
 export default async function EventDetailPage({
   params,
@@ -41,9 +78,57 @@ export default async function EventDetailPage({
   const faqs = safeJsonParse<Array<{ question: string; answer: string }>>(event.faqs, []);
   const deadlinePassed = new Date() > event.registrationDeadline;
   const isFull = Boolean(event.maxParticipants && event._count.registrations >= event.maxParticipants);
+  const siteUrl = getSiteUrl();
+  const eventJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    description: event.description.replace(/\s+/g, " ").trim().slice(0, 300),
+    url: canonicalUrl(`/events/${event.slug}`),
+    startDate: event.startDate.toISOString(),
+    endDate: event.endDate.toISOString(),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode:
+      event.mode === "ONLINE"
+        ? "https://schema.org/OnlineEventAttendanceMode"
+        : event.mode === "HYBRID"
+          ? "https://schema.org/MixedEventAttendanceMode"
+          : "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: event.venue,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jamui",
+        addressRegion: "Bihar",
+        addressCountry: "IN",
+      },
+    },
+    ...(event.bannerUrl
+      ? {
+          image: event.bannerUrl.startsWith("http")
+            ? event.bannerUrl
+            : `${siteUrl}${event.bannerUrl}`,
+        }
+      : {}),
+    organizer: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "IGNITE Technical & Innovation Club — GEC Jamui",
+      url: siteUrl,
+    },
+  };
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Events", path: "/events" },
+          { name: event.title, path: `/events/${event.slug}` },
+        ])}
+      />
+      <JsonLdScript data={eventJsonLd} />
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href="/events"

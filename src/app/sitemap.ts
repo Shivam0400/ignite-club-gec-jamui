@@ -1,29 +1,30 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+  const baseUrl = getSiteUrl();
 
   const staticRoutes = [
-    "",
-    "/about",
-    "/events",
-    "/projects",
-    "/learning-hub",
-    "/team",
-    "/gallery",
-    "/leaderboard",
-    "/contact",
-    "/join",
-    "/privacy",
-    "/terms",
+    { path: "", freq: "daily" as const, priority: 1.0 },
+    { path: "/about", freq: "weekly" as const, priority: 0.9 },
+    { path: "/events", freq: "daily" as const, priority: 0.9 },
+    { path: "/projects", freq: "weekly" as const, priority: 0.9 },
+    { path: "/team", freq: "weekly" as const, priority: 0.9 },
+    { path: "/learning-hub", freq: "weekly" as const, priority: 0.85 },
+    { path: "/join", freq: "monthly" as const, priority: 0.85 },
+    { path: "/leaderboard", freq: "daily" as const, priority: 0.8 },
+    { path: "/gallery", freq: "weekly" as const, priority: 0.75 },
+    { path: "/contact", freq: "monthly" as const, priority: 0.75 },
+    { path: "/privacy", freq: "yearly" as const, priority: 0.3 },
+    { path: "/terms", freq: "yearly" as const, priority: 0.3 },
   ].map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${baseUrl}${route.path || "/"}`,
     lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1.0 : 0.8,
+    changeFrequency: route.freq,
+    priority: route.priority,
   }));
 
   const [events, projects, resources] = await Promise.all([
@@ -47,19 +48,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/events/${e.slug}`,
       lastModified: e.updatedAt,
       changeFrequency: "daily" as const,
-      priority: 0.7,
+      priority: 0.8,
     })),
     ...projects.map((p) => ({
       url: `${baseUrl}/projects/${p.slug}`,
       lastModified: p.updatedAt,
       changeFrequency: "weekly" as const,
-      priority: 0.7,
+      priority: 0.8,
     })),
     ...resources.map((r) => ({
       url: `${baseUrl}/learning-hub/${r.slug}`,
       lastModified: r.updatedAt,
       changeFrequency: "weekly" as const,
-      priority: 0.6,
+      priority: 0.7,
     })),
   ];
 }

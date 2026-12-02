@@ -4,15 +4,22 @@ import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal, SectionHeader, SpotlightCard } from "@/components/MotionPrimitives";
 import { getCachedTeamData } from "@/lib/public-cache";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 import { safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Team",
   description:
     "Leadership, technical wings, faculty coordinator, and organizing teams of IGNITE Technical & Innovation Club at GEC Jamui.",
-};
+  path: "/team",
+  keywords: [
+    "IGNITE GEC Jamui team",
+    "GEC Jamui student club leadership",
+    "faculty coordinator IGNITE Jamui",
+  ],
+});
 
 export default async function TeamPage() {
   const teams = await getCachedTeamData();
@@ -21,6 +28,12 @@ export default async function TeamPage() {
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Team", path: "/team" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="People & Wings"
         title="Club Leadership &"

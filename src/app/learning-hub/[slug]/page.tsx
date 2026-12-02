@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Download, ExternalLink, FileText, PlayCircle } from "lucide-react";
@@ -6,8 +7,38 @@ import { getCurrentUser } from "@/lib/auth";
 import { PublicShell } from "@/components/PublicShell";
 import { LearningProgressButton } from "@/components/LearningProgressButton";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  canonicalUrl,
+  getSiteUrl,
+  JsonLdScript,
+} from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const resource = await prisma.learningResource.findFirst({
+    where: { slug, deletedAt: null, published: true },
+    select: { title: true, description: true, difficulty: true, category: { select: { name: true } } },
+  });
+
+  if (!resource) {
+    return { title: "Learning Resource Not Found", robots: { index: false, follow: false } };
+  }
+
+  return buildPageMetadata({
+    title: resource.title,
+    description: resource.description.replace(/\s+/g, " ").trim().slice(0, 160),
+    path: `/learning-hub/${slug}`,
+    keywords: [resource.title, resource.category.name, resource.difficulty, "IGNITE Learning Hub"],
+  });
+}
 
 export default async function LearningResourceDetailPage({
   params,
@@ -29,9 +60,33 @@ export default async function LearningResourceDetailPage({
         where: { userId_resourceId: { userId: user.id, resourceId: resource.id } },
       })
     : null;
+  const siteUrl = getSiteUrl();
+  const courseJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: resource.title,
+    description: resource.description,
+    url: canonicalUrl(`/learning-hub/${resource.slug}`),
+    educationalLevel: resource.difficulty,
+    about: resource.category.name,
+    provider: {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "IGNITE Technical & Innovation Club — GEC Jamui",
+      sameAs: siteUrl,
+    },
+  };
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Learning Hub", path: "/learning-hub" },
+          { name: resource.title, path: `/learning-hub/${resource.slug}` },
+        ])}
+      />
+      <JsonLdScript data={courseJsonLd} />
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href="/learning-hub"

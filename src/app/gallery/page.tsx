@@ -4,20 +4,29 @@ import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { GalleryClient } from "@/components/GalleryClient";
 import { getCachedGalleryData } from "@/lib/public-cache";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Visual Gallery",
   description:
     "Photos from IGNITE hackathons, technical workshops, coding competitions, and student project demonstrations at GEC Jamui.",
-};
+  path: "/gallery",
+  keywords: ["IGNITE GEC Jamui photos", "GEC Jamui tech club gallery"],
+});
 
 export default async function GalleryPage() {
   const albums = await getCachedGalleryData();
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Visual Gallery", path: "/gallery" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Moments & Highlights"
         title="IGNITE"

@@ -4,20 +4,33 @@ import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { LearningExplorer } from "@/components/LearningExplorer";
 import { getCachedLearningData } from "@/lib/public-cache";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Learning Hub",
   description:
     "Structured engineering roadmaps, tutorials, project ideas, practice tracks, and curated courses by IGNITE Technical & Innovation Club.",
-};
+  path: "/learning-hub",
+  keywords: [
+    "IGNITE Learning Hub",
+    "GEC Jamui engineering roadmaps",
+    "DSA web development AI ML tutorials",
+  ],
+});
 
 export default async function LearningHubPage() {
   const { resources, categories } = await getCachedLearningData();
 
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Learning Hub", path: "/learning-hub" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Technical Curriculum"
         title="IGNITE"

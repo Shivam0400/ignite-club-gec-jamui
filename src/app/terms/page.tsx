@@ -2,12 +2,24 @@ import type { Metadata } from "next";
 import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import { buildBreadcrumbJsonLd, buildPageMetadata, JsonLdScript } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms and Conditions" };
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms and Conditions",
+  description:
+    "Terms, code of conduct, and academic integrity guidelines for IGNITE Technical & Innovation Club at GEC Jamui.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
     <PublicShell>
+      <JsonLdScript
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Terms and Conditions", path: "/terms" },
+        ])}
+      />
       <PageHeroBanner
         eyebrow="Community Standards"
         title="Terms &"
