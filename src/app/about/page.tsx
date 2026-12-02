@@ -14,12 +14,12 @@ import {
   Sparkles,
   UserCheck,
 } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { PublicShell, getSiteSettings } from "@/components/PublicShell";
 import { BrandLogo } from "@/components/BrandLogo";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal, SectionHeader, SpotlightCard } from "@/components/MotionPrimitives";
 import { DEFAULT_ABOUT_CMS, type AboutCmsContent } from "@/lib/cms-defaults";
+import { getCachedAboutData } from "@/lib/public-cache";
 import { safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -31,13 +31,9 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
-  const [settings, aboutPage, facultyCoordinators] = await Promise.all([
+  const [settings, { aboutPage, facultyCoordinators }] = await Promise.all([
     getSiteSettings(),
-    prisma.pageContent.findUnique({ where: { slug: "about" } }),
-    prisma.teamMember.findMany({
-      where: { published: true, team: { slug: "faculty-coordinator" } },
-      orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-    }),
+    getCachedAboutData(),
   ]);
 
   const parsed = aboutPage

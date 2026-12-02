@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Github, Globe, Linkedin, Users } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Reveal, SectionHeader, SpotlightCard } from "@/components/MotionPrimitives";
+import { getCachedTeamData } from "@/lib/public-cache";
 import { safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -15,15 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TeamPage() {
-  const teams = await prisma.team.findMany({
-    orderBy: { sortOrder: "asc" },
-    include: {
-      members: {
-        where: { published: true },
-        orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-      },
-    },
-  });
+  const teams = await getCachedTeamData();
 
   const totalAssigned = teams.reduce((sum, t) => sum + t.members.length, 0);
 

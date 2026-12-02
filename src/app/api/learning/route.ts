@@ -8,6 +8,7 @@ import {
   verifyCsrfOrigin,
 } from "@/lib/auth";
 import { recordAuditLog } from "@/lib/audit";
+import { invalidatePublicCache } from "@/lib/public-cache";
 import { slugify } from "@/lib/utils";
 import { learningResourceSchema } from "@/lib/validation";
 
@@ -103,6 +104,8 @@ export async function POST(req: Request) {
       metadata: { title: resource.title },
       ipAddress,
     });
+
+    invalidatePublicCache();
 
     return NextResponse.json({ resource }, { status: 201 });
   } catch (err) {

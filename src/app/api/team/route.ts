@@ -9,6 +9,7 @@ import {
   verifyCsrfOrigin,
 } from "@/lib/auth";
 import { recordAuditLog } from "@/lib/audit";
+import { invalidatePublicCache } from "@/lib/public-cache";
 
 const teamMemberSchema = z.object({
   id: z.string().optional(),
@@ -95,6 +96,8 @@ export async function POST(req: Request) {
       ipAddress,
     });
 
+    invalidatePublicCache();
+
     return NextResponse.json({ member }, { status: 201 });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -147,6 +150,8 @@ export async function PATCH(req: Request) {
       ipAddress,
     });
 
+    invalidatePublicCache();
+
     return NextResponse.json({ member: updated });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -179,6 +184,8 @@ export async function DELETE(req: Request) {
       entityId: id,
       ipAddress,
     });
+
+    invalidatePublicCache();
 
     return NextResponse.json({ ok: true });
   } catch (err) {

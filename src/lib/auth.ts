@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import argon2 from "argon2";
 import { prisma } from "@/lib/prisma";
@@ -143,7 +144,7 @@ export async function revokeAllUserSessions(userId: string): Promise<void> {
   });
 }
 
-export async function getCurrentUser(): Promise<AuthUser | null> {
+export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
   const cookieStore = await cookies();
   const cookieVal = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!cookieVal) return null;
@@ -214,7 +215,7 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
       : null,
     sessionId: session.id,
   };
-}
+});
 
 export async function requireAuth(): Promise<AuthUser> {
   const user = await getCurrentUser();

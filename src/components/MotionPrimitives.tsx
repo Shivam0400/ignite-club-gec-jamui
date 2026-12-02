@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -17,7 +18,7 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
-  y = 18,
+  y = 10,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -34,8 +35,8 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.04 }}
-      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.02, margin: "80px" }}
+      transition={{ duration: 0.26, delay: Math.min(delay, 0.14), ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
@@ -195,6 +196,54 @@ export function ScrollProgressBar() {
   );
 }
 
+export function NavigationProgress() {
+  const pathname = usePathname();
+  const [navigating, setNavigating] = useState(false);
+
+  useEffect(() => {
+    setNavigating(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || !href.startsWith("/") || href.startsWith("//") || anchor.target === "_blank") {
+        return;
+      }
+      const nextPath = href.split("#")[0].split("?")[0];
+      if (nextPath && nextPath !== pathname) {
+        setNavigating(true);
+      }
+    };
+
+    document.addEventListener("click", handleClick, { capture: true });
+    return () => document.removeEventListener("click", handleClick, { capture: true });
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!navigating) return;
+    const timer = setTimeout(() => setNavigating(false), 6000);
+    return () => clearTimeout(timer);
+  }, [navigating]);
+
+  if (!navigating) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed top-0 right-0 left-0 z-[70] h-[3px] overflow-hidden bg-transparent"
+    >
+      <div className="h-full w-1/2 animate-[loading-slide_0.85s_ease-in-out_infinite] bg-gradient-to-r from-[#06B6D4] via-[#8B5CF6] to-[#EC4899]" />
+    </div>
+  );
+}
+
 export function SpotlightCard({
   children,
   className = "",
@@ -202,25 +251,7 @@ export function SpotlightCard({
   children: React.ReactNode;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-  };
-
-  return (
-    <div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      className={cn("ignite-card spotlight-card", className)}
-    >
-      {children}
-    </div>
-  );
+  return <div className={cn("ignite-card spotlight-card", className)}>{children}</div>;
 }
 
 export function TechCircuitCanvas() {

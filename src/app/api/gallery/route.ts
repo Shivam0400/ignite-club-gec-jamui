@@ -9,6 +9,7 @@ import {
   verifyCsrfOrigin,
 } from "@/lib/auth";
 import { recordAuditLog } from "@/lib/audit";
+import { invalidatePublicCache } from "@/lib/public-cache";
 import { slugify } from "@/lib/utils";
 
 const albumSchema = z.object({
@@ -106,6 +107,8 @@ export async function POST(req: Request) {
       ipAddress,
     });
 
+    invalidatePublicCache();
+
     return NextResponse.json({ album }, { status: 201 });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -128,6 +131,7 @@ export async function PATCH(req: Request) {
         where: { id: body.id },
         data: { caption: body.caption ?? null },
       });
+      invalidatePublicCache();
       return NextResponse.json({ image });
     }
 
@@ -146,6 +150,7 @@ export async function PATCH(req: Request) {
         ...(body.published !== undefined ? { published: Boolean(body.published) } : {}),
       },
     });
+    invalidatePublicCache();
     return NextResponse.json({ album });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -171,6 +176,7 @@ export async function DELETE(req: Request) {
     } else {
       await prisma.galleryAlbum.delete({ where: { id } });
     }
+    invalidatePublicCache();
     return NextResponse.json({ ok: true });
   } catch (err) {
     if (err instanceof AuthError) {

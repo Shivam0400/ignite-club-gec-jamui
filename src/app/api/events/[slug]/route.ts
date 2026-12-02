@@ -8,6 +8,7 @@ import {
   verifyCsrfOrigin,
 } from "@/lib/auth";
 import { recordAuditLog } from "@/lib/audit";
+import { invalidatePublicCache } from "@/lib/public-cache";
 import { eventSchema } from "@/lib/validation";
 
 export async function GET(
@@ -136,6 +137,8 @@ export async function PATCH(
       ipAddress,
     });
 
+    invalidatePublicCache();
+
     return NextResponse.json({ event: updated });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -178,6 +181,8 @@ export async function DELETE(
       metadata: { title: existing.title },
       ipAddress,
     });
+
+    invalidatePublicCache();
 
     return NextResponse.json({ ok: true });
   } catch (err) {

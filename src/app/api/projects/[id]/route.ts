@@ -10,6 +10,7 @@ import {
 } from "@/lib/auth";
 import { recordAuditLog } from "@/lib/audit";
 import { createNotification } from "@/lib/notifications";
+import { invalidatePublicCache } from "@/lib/public-cache";
 import { projectSubmissionSchema } from "@/lib/validation";
 
 const reviewSchema = z.object({
@@ -185,6 +186,8 @@ export async function PATCH(
       ipAddress,
     });
 
+    invalidatePublicCache();
+
     return NextResponse.json({ project: updated });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -231,6 +234,8 @@ export async function DELETE(
       entityId: existing.id,
       ipAddress,
     });
+
+    invalidatePublicCache();
 
     return NextResponse.json({ ok: true });
   } catch (err) {

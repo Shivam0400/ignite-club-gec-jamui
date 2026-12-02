@@ -26,14 +26,18 @@ export function InnovationCore({ logoUrl, liveCounts }: InnovationCoreProps) {
       transition={{ duration: 0.55, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
       className="relative"
     >
-      {/* Outer Multi-Hue Aurora Halo */}
+      {/* Outer Multi-Hue Aurora Halo (pure radial gradient, zero CSS blur cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#06B6D4]/25 via-[#8B5CF6]/18 to-[#EC4899]/22 blur-2xl"
+        className="pointer-events-none absolute -inset-8 rounded-3xl opacity-80"
+        style={{
+          background:
+            "radial-gradient(closest-side, rgba(6, 182, 212, 0.16), rgba(139, 92, 246, 0.12) 55%, transparent 100%)",
+        }}
       />
 
       {/* Primary HUD Container */}
-      <div className="dark-surface relative overflow-hidden rounded-2xl border border-[#2A3B66] bg-[#080E22]/90 p-4 shadow-2xl shadow-black/65 backdrop-blur-2xl sm:p-5">
+      <div className="dark-surface relative overflow-hidden rounded-2xl border border-[#2A3B66] bg-[#080E22]/94 p-4 shadow-2xl shadow-black/65 sm:p-5">
         {/* Top Iridescent Rim */}
         <div
           aria-hidden="true"

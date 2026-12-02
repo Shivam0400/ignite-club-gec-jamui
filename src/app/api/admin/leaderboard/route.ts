@@ -9,6 +9,7 @@ import {
 } from "@/lib/auth";
 import { recordAuditLog } from "@/lib/audit";
 import { createNotification } from "@/lib/notifications";
+import { invalidatePublicCache } from "@/lib/public-cache";
 
 const awardSchema = z.object({
   action: z.enum(["AWARD_POINTS", "UPDATE_RULE"]).default("AWARD_POINTS"),
@@ -52,6 +53,7 @@ export async function POST(req: Request) {
         entityId: rule.id,
         ipAddress,
       });
+      invalidatePublicCache();
       return NextResponse.json({ rule });
     }
 
@@ -87,6 +89,8 @@ export async function POST(req: Request) {
       metadata: { targetUserId: d.userId, points: d.points, title: d.title },
       ipAddress,
     });
+
+    invalidatePublicCache();
 
     return NextResponse.json({ entry }, { status: 201 });
   } catch (err) {

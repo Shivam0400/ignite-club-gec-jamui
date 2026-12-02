@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Code2 } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { ProjectsExplorer } from "@/components/ProjectsExplorer";
+import { getCachedProjectsData } from "@/lib/public-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -14,17 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProjectsPage() {
-  const projects = await prisma.project.findMany({
-    where: { deletedAt: null, published: true, status: "APPROVED" },
-    include: {
-      author: {
-        select: {
-          profile: { select: { fullName: true, department: true } },
-        },
-      },
-    },
-    orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
-  });
+  const projects = await getCachedProjectsData();
 
   return (
     <PublicShell>
@@ -35,8 +25,8 @@ export default async function ProjectsPage() {
         description="Verified software, AI/ML, cybersecurity, IoT, and open-source innovations engineered by IGNITE members at GEC Jamui."
         breadcrumbLabel="Projects"
         rightSlot={
-          <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-3 backdrop-blur-md">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF6B2C]/35 bg-[#FF6B2C]/12 text-[#FF6B2C]">
+          <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#06B6D4]/35 bg-[#06B6D4]/12 text-[#22D3EE]">
               <Code2 className="h-5 w-5" />
             </div>
             <div>

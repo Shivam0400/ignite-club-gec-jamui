@@ -194,10 +194,10 @@ export function HomeClient({
             <div className="text-center lg:col-span-7 lg:text-left">
               {/* Integrated Identity Pill with Logo */}
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                initial={prefersReduced ? false : { opacity: 0.9, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="inline-flex items-center gap-3 rounded-full border border-[#22D3EE]/45 bg-[var(--bg-card)]/85 py-1.5 pr-4 pl-2 shadow-lg shadow-[#06B6D4]/10 backdrop-blur-xl"
+                transition={{ duration: 0.18 }}
+                className="inline-flex items-center gap-3 rounded-full border border-[#22D3EE]/45 bg-[var(--bg-card)]/90 py-1.5 pr-4 pl-2 shadow-lg shadow-[#06B6D4]/10"
               >
                 {cms.hero.showLogo ? (
                   <BrandLogo size={28} src={logoUrl} priority className="border-[#22D3EE]/80" />
@@ -211,9 +211,9 @@ export function HomeClient({
 
               {/* Dramatic Display Headline */}
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+                initial={prefersReduced ? false : { opacity: 0.9, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.08 }}
+                transition={{ duration: 0.2 }}
                 className="mt-5"
               >
                 <CyberHeadingDecor>
@@ -232,9 +232,9 @@ export function HomeClient({
                 {taglineWords.map((word, idx) => (
                   <motion.span
                     key={`${word}-${idx}`}
-                    initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                    initial={prefersReduced ? false : { opacity: 0.8, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.3, delay: 0.16 + idx * 0.06 }}
+                    transition={{ duration: 0.16, delay: idx * 0.025 }}
                   >
                     {word}
                   </motion.span>
@@ -243,9 +243,9 @@ export function HomeClient({
 
               {/* Supporting Text */}
               <motion.p
-                initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+                initial={prefersReduced ? false : { opacity: 0.85, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.24 }}
+                transition={{ duration: 0.2, delay: 0.04 }}
                 className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg lg:mx-0"
               >
                 {cms.hero.supportingText}
@@ -253,10 +253,10 @@ export function HomeClient({
 
               {/* Institution Line */}
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0 }}
+                initial={prefersReduced ? false : { opacity: 0.85 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.45, delay: 0.32 }}
-                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#8B5CF6]/35 bg-[var(--bg-card)]/75 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.18em] text-[var(--text-primary)] uppercase backdrop-blur-md"
+                transition={{ duration: 0.2, delay: 0.06 }}
+                className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#8B5CF6]/35 bg-[var(--bg-card)]/85 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.18em] text-[var(--text-primary)] uppercase"
               >
                 <MapPin className="h-3.5 w-3.5 text-[#22D3EE]" />
                 {cms.hero.collegeLabel}
@@ -264,9 +264,9 @@ export function HomeClient({
 
               {/* Dual Action Buttons */}
               <motion.div
-                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+                initial={prefersReduced ? false : { opacity: 0.9, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.38 }}
+                transition={{ duration: 0.2, delay: 0.08 }}
                 className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
               >
                 <Link
@@ -296,7 +296,7 @@ export function HomeClient({
       {/* ============================================================
           B. STATISTICS — VIBRANT TELEMETRY DECK
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-8 backdrop-blur-sm">
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/55 py-8">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {resolvedStats.map((stat, i) => {
@@ -405,7 +405,7 @@ export function HomeClient({
       {/* ============================================================
           D. TECHNICAL DOMAINS — 4x2 VIBRANT WING MATRIX
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-12 backdrop-blur-sm sm:py-16">
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/55 py-12 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -590,7 +590,7 @@ export function HomeClient({
       {/* ============================================================
           F. PROJECT SHOWCASE — ADAPTIVE DEVELOPER PORTFOLIO
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-12 backdrop-blur-sm sm:py-16">
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/55 py-12 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -914,7 +914,7 @@ export function HomeClient({
       {/* ============================================================
           H. TEAM PREVIEW — LEADERSHIP & MENTORSHIP CARDS
       ============================================================ */}
-      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/45 py-12 backdrop-blur-sm sm:py-16">
+      <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/55 py-12 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
@@ -1027,7 +1027,7 @@ export function HomeClient({
       <section className="relative bg-transparent py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="dark-surface relative overflow-hidden rounded-3xl border border-[#2A3B66] bg-[#070C1D]/92 px-6 py-12 text-center shadow-2xl backdrop-blur-2xl sm:px-12 sm:py-14">
+            <div className="dark-surface relative overflow-hidden rounded-3xl border border-[#2A3B66] bg-[#070C1D]/95 px-6 py-12 text-center shadow-2xl sm:px-12 sm:py-14">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#06B6D4] via-[#A855F7] to-[#EC4899]"
@@ -1035,11 +1035,17 @@ export function HomeClient({
               <div className="tech-grid-bg pointer-events-none absolute inset-0 opacity-35" />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 left-1/3 h-72 w-[480px] -translate-x-1/2 rounded-full bg-[#06B6D4]/22 blur-[120px]"
+                className="pointer-events-none absolute -top-24 left-1/3 h-80 w-[520px] -translate-x-1/2"
+                style={{
+                  background: "radial-gradient(closest-side, rgba(6, 182, 212, 0.22), transparent 100%)",
+                }}
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute right-10 -bottom-24 h-64 w-80 rounded-full bg-[#EC4899]/20 blur-[110px]"
+                className="pointer-events-none absolute right-10 -bottom-24 h-72 w-96"
+                style={{
+                  background: "radial-gradient(closest-side, rgba(236, 72, 153, 0.2), transparent 100%)",
+                }}
               />
 
               <div className="relative mx-auto max-w-3xl">

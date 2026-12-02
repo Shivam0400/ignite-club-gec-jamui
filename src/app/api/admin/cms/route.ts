@@ -8,6 +8,7 @@ import {
   verifyCsrfOrigin,
 } from "@/lib/auth";
 import { recordAuditLog } from "@/lib/audit";
+import { invalidatePublicCache } from "@/lib/public-cache";
 import { safeJsonParse } from "@/lib/utils";
 import { DEFAULT_ABOUT_CMS, DEFAULT_HOME_CMS } from "@/lib/cms-defaults";
 
@@ -137,6 +138,8 @@ export async function PATCH(req: Request) {
         ipAddress,
       });
 
+      invalidatePublicCache();
+
       return NextResponse.json({
         settings: { ...updated, socialLinks: safeJsonParse(updated.socialLinks, {}) },
       });
@@ -181,6 +184,8 @@ export async function PATCH(req: Request) {
         metadata: { slug: d.slug, status: updated.status },
         ipAddress,
       });
+
+      invalidatePublicCache();
 
       return NextResponse.json({ page: updated });
     }

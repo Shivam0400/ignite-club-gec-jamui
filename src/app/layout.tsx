@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Orbitron, Chakra_Petch, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
-import { prisma } from "@/lib/prisma";
+import { getCachedSiteSettings } from "@/lib/public-cache";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -25,11 +25,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await prisma.websiteSetting.findUnique({ where: { key: "global" } }).catch(() => null);
-  const title = settings?.siteTitle || "IGNITE Technical & Innovation Club | Government Engineering College, Jamui";
-  const description =
-    settings?.seoDescription ||
-    "Official digital ecosystem of IGNITE Technical & Innovation Club at Government Engineering College, Jamui. Ignite ideas. Build the future.";
+  const settings = await getCachedSiteSettings();
+  const title = settings.siteTitle;
+  const description = settings.seoDescription;
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
   return {

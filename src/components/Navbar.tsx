@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowRight, ShieldCheck, LayoutDashboard } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { ScrollProgressBar } from "@/components/MotionPrimitives";
+import { NavigationProgress, ScrollProgressBar } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 import { isAdminPortalRole } from "@/lib/rbac";
 
@@ -60,19 +60,20 @@ export function Navbar({
 
   return (
     <>
+      <NavigationProgress />
       <ScrollProgressBar />
       <header
         className={cn(
-          "sticky top-0 z-50 w-full transition-all duration-300",
+          "sticky top-0 z-50 w-full transition-all duration-200",
           scrolled
-            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 shadow-lg shadow-black/25 backdrop-blur-2xl"
-            : "border-b border-[var(--border-subtle)]/40 bg-[var(--bg-primary)]/55 backdrop-blur-xl"
+            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/92 shadow-lg shadow-black/25 backdrop-blur-md"
+            : "border-b border-[var(--border-subtle)]/45 bg-[var(--bg-primary)]/85 backdrop-blur-sm"
         )}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left: Official Logo */}
           <Link href="/" className="group flex shrink-0 items-center gap-2.5 focus:outline-none">
-            <div className="rounded-full p-0.5 transition-transform duration-300 group-hover:scale-105">
+            <div className="rounded-full p-0.5 transition-transform duration-200 group-hover:scale-105">
               <BrandLogo size={38} src={logoUrl} priority className="border border-[#22D3EE]/70" />
             </div>
             <div className="flex flex-col leading-none">
@@ -87,7 +88,7 @@ export function Navbar({
 
           {/* Center Navigation Pill */}
           <nav
-            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)]/80 bg-[var(--bg-secondary)]/70 px-1.5 py-1 backdrop-blur-md xl:flex"
+            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)]/80 bg-[var(--bg-secondary)]/85 px-1.5 py-1 xl:flex"
             aria-label="Main navigation"
           >
             {CENTER_LINKS.map((item) => {
@@ -106,8 +107,8 @@ export function Navbar({
                   {active && (
                     <motion.span
                       layoutId="navbar-active-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full border border-[#22D3EE]/45 bg-gradient-to-r from-[#06B6D4]/20 to-[#8B5CF6]/20"
+                      transition={{ type: "spring", stiffness: 450, damping: 35 }}
+                      className="pointer-events-none absolute inset-0 rounded-full border border-[#22D3EE]/45 bg-gradient-to-r from-[#06B6D4]/20 to-[#8B5CF6]/20"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>

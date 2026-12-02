@@ -31,17 +31,23 @@ export function PageHeroBanner({
   return (
     <section
       className={cn(
-        "relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/45 py-8 backdrop-blur-sm sm:py-11",
+        "relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/50 py-8 sm:py-11",
         className
       )}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-1/3 h-64 w-96 -translate-x-1/2 rounded-full bg-[#06B6D4]/15 blur-[110px]"
+        className="pointer-events-none absolute -top-24 left-1/3 h-80 w-[440px] -translate-x-1/2"
+        style={{
+          background: "radial-gradient(closest-side, rgba(6, 182, 212, 0.14), transparent 100%)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-44 w-72 rounded-full bg-[#A855F7]/15 blur-[100px]"
+        className="pointer-events-none absolute right-0 bottom-0 h-56 w-80"
+        style={{
+          background: "radial-gradient(closest-side, rgba(168, 85, 247, 0.14), transparent 100%)",
+        }}
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -59,9 +65,9 @@ export function PageHeroBanner({
 
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+            initial={prefersReduced ? false : { opacity: 0.9, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
             className="max-w-3xl"
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-[#06B6D4]/40 bg-gradient-to-r from-[#06B6D4]/12 to-[#8B5CF6]/12 px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-[#22D3EE] uppercase">

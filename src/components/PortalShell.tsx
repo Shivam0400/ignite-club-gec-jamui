@@ -22,6 +22,7 @@ import {
 import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { GlobalAnimatedBackdrop } from "@/components/GlobalAnimatedBackdrop";
+import { NavigationProgress } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 import { isAdminPortalRole } from "@/lib/rbac";
 
@@ -141,6 +142,7 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
 
   return (
     <div className="relative flex min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <NavigationProgress />
       <GlobalAnimatedBackdrop subtle />
       {/* Desktop Sidebar */}
       <aside className="relative z-10 hidden w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)]/85 backdrop-blur-xl lg:block">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Award, Medal, Trophy } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { SpotlightCard } from "@/components/MotionPrimitives";
+import { getCachedLeaderboardData } from "@/lib/public-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -14,22 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function LeaderboardPage() {
-  const [entries, rules] = await Promise.all([
-    prisma.leaderboardEntry.findMany({
-      include: {
-        user: {
-          select: {
-            id: true,
-            profile: {
-              select: { fullName: true, department: true, academicYear: true },
-            },
-          },
-        },
-      },
-      orderBy: { awardedAt: "desc" },
-    }),
-    prisma.leaderboardRule.findMany({ where: { active: true }, orderBy: { points: "desc" } }),
-  ]);
+  const { entries, rules } = await getCachedLeaderboardData();
 
   const byUser = new Map<
     string,

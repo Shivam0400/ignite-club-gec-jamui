@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Calendar } from "lucide-react";
-import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { EventsExplorer } from "@/components/EventsExplorer";
+import { getCachedEventsData } from "@/lib/public-cache";
 
 export const dynamic = "force-dynamic";
 
@@ -14,22 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function EventsPage() {
-  const [events, categories] = await Promise.all([
-    prisma.event.findMany({
-      where: { deletedAt: null, published: true },
-      include: {
-        category: true,
-        _count: {
-          select: {
-            registrations: { where: { status: { in: ["CONFIRMED", "PENDING"] } } },
-          },
-        },
-      },
-      orderBy: [{ featured: "desc" }, { startDate: "asc" }],
-    }),
-    prisma.eventCategory.findMany({ orderBy: { name: "asc" } }),
-  ]);
-
+  const { events, categories } = await getCachedEventsData();
   const openCount = events.filter((e) => e.registrationOpen).length;
 
   return (
@@ -41,8 +26,8 @@ export default async function EventsPage() {
         description="Explore upcoming technical events, register solo or as a team, and receive verified registration passes inside your member portal."
         breadcrumbLabel="Events"
         rightSlot={
-          <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-3 backdrop-blur-md">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF6B2C]/35 bg-[#FF6B2C]/12 text-[#FF6B2C]">
+          <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#06B6D4]/35 bg-[#06B6D4]/12 text-[#22D3EE]">
               <Calendar className="h-5 w-5" />
             </div>
             <div>
@@ -58,15 +43,7 @@ export default async function EventsPage() {
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <EventsExplorer
-          events={events.map((e) => ({
-            ...e,
-            startDate: e.startDate.toISOString(),
-            endDate: e.endDate.toISOString(),
-            registrationDeadline: e.registrationDeadline.toISOString(),
-          }))}
-          categories={categories}
-        />
+        <EventsExplorer events={events} categories={categories} />
       </div>
     </PublicShell>
   );
