@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Loader2, Pencil, Plus, Save, Trash2, Upload, X } from "lucide-react";
 import { useToast } from "@/components/Providers";
+import { uploadMediaFile } from "@/lib/client-upload";
 import { safeJsonParse } from "@/lib/utils";
 
 interface TeamMemberItem {
@@ -36,6 +37,7 @@ export default function AdminTeamPage() {
   const [teams, setTeams] = useState<TeamGroup[]>([]);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
   const [teamId, setTeamId] = useState("");
   const [name, setName] = useState("");
@@ -104,16 +106,19 @@ export default function AdminTeamPage() {
 
   const uploadPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
-    const fd = new FormData();
-    fd.append("file", file);
-    const res = await fetch("/api/uploads", { method: "POST", body: fd });
-    const data = await res.json();
-    if (res.ok) {
-      setPhotoUrl(data.url);
-      toast({ type: "success", title: "Photo Uploaded" });
-    } else {
-      toast({ type: "error", title: "Upload Failed", description: data.error });
+    setUploadingPhoto(true);
+    try {
+      const result = await uploadMediaFile(file);
+      if (result.ok) {
+        setPhotoUrl(result.url);
+        toast({ type: "success", title: "Photo Uploaded", description: "Click Save/Add to apply to member." });
+      } else {
+        toast({ type: "error", title: "Upload Failed", description: result.error });
+      }
+    } finally {
+      setUploadingPhoto(false);
     }
   };
 
@@ -303,15 +308,26 @@ export default function AdminTeamPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
-          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#263548] bg-[#192536] px-3.5 py-2 text-xs text-white">
-            <Upload className="h-4 w-4" /> {photoUrl ? "Change Photo" : "Upload Photo"}
-            <input type="file" accept="image/*" onChange={uploadPhoto} className="hidden" />
+          <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#263548] bg-[#192536] px-3.5 py-2 text-xs text-white transition hover:border-[#22D3EE]/50">
+            {uploadingPhoto ? (
+              <Loader2 className="h-4 w-4 animate-spin text-[#22D3EE]" />
+            ) : (
+              <Upload className="h-4 w-4" />
+            )}
+            {uploadingPhoto ? "Uploading..." : photoUrl ? "Change Photo" : "Upload Photo"}
+            <input
+              type="file"
+              accept="image/*"
+              disabled={uploadingPhoto}
+              onChange={uploadPhoto}
+              className="hidden"
+            />
           </label>
           {photoUrl && (
             <img
               src={photoUrl}
               alt="Preview"
-              className="h-9 w-9 rounded-full border border-[#FF6B2C]/50 object-cover"
+              className="h-10 w-10 rounded-full border border-[#22D3EE]/60 object-cover object-top"
             />
           )}
           <label className="flex items-center gap-2 text-xs text-[#A1AFC0]">
@@ -377,9 +393,9 @@ export default function AdminTeamPage() {
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#FF6B2C]/40 bg-[#192536]">
+                      <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#22D3EE]/45 bg-[#192536]">
                         {m.photoUrl ? (
-                          <img src={m.photoUrl} alt={m.name} className="h-full w-full object-cover" />
+                          <img src={m.photoUrl} alt={m.name} className="h-full w-full object-cover object-top" />
                         ) : (
                           <div className="flex h-full w-full items-center justify-center font-heading text-xs font-bold text-[#FFB347]">
                             {m.name.slice(0, 2).toUpperCase()}

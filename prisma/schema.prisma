@@ -540,3 +540,15 @@ model AuditLog {
   @@index([action, createdAt])
   @@index([entityType])
 }
+
+model UploadedAsset {
+  id           String   @id @default(cuid())
+  filename     String   @unique
+  mimeType     String
+  size         Int
+  dataBase64   String
+  uploadedById String?
+  createdAt    DateTime @default(now())
+
+  @@index([filename])
+}

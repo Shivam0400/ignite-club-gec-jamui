@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
 import {
   AuthError,
   getRequestClientInfo,
@@ -11,11 +12,11 @@ import {
 import { recordAuditLog } from "@/lib/audit";
 
 const ALLOWED_EXTENSIONS: Record<string, { mime: string; maxBytes: number }> = {
-  ".jpg": { mime: "image/jpeg", maxBytes: 5 * 1024 * 1024 },
-  ".jpeg": { mime: "image/jpeg", maxBytes: 5 * 1024 * 1024 },
-  ".png": { mime: "image/png", maxBytes: 5 * 1024 * 1024 },
-  ".webp": { mime: "image/webp", maxBytes: 5 * 1024 * 1024 },
-  ".pdf": { mime: "application/pdf", maxBytes: 10 * 1024 * 1024 },
+  ".jpg": { mime: "image/jpeg", maxBytes: 4 * 1024 * 1024 },
+  ".jpeg": { mime: "image/jpeg", maxBytes: 4 * 1024 * 1024 },
+  ".png": { mime: "image/png", maxBytes: 4 * 1024 * 1024 },
+  ".webp": { mime: "image/webp", maxBytes: 4 * 1024 * 1024 },
+  ".pdf": { mime: "application/pdf", maxBytes: 4 * 1024 * 1024 },
 };
 
 function matchesMagicBytes(buf: Buffer, ext: string): boolean {
@@ -78,11 +79,28 @@ export async function POST(req: Request) {
     }
 
     const safeName = `${Date.now()}-${crypto.randomBytes(8).toString("hex")}${ext}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    await fs.mkdir(uploadDir, { recursive: true });
-    await fs.writeFile(path.join(uploadDir, safeName), buffer);
 
-    const url = `/uploads/${safeName}`;
+    // Persist directly in DB so uploads survive serverless deploys & read-only filesystems (Vercel)
+    await prisma.uploadedAsset.create({
+      data: {
+        filename: safeName,
+        mimeType: rule.mime,
+        size: file.size,
+        dataBase64: buffer.toString("base64"),
+        uploadedById: user.id,
+      },
+    });
+
+    // Optional local-dev disk mirror (ignored cleanly on read-only serverless hosts)
+    try {
+      const uploadDir = path.join(process.cwd(), "public", "uploads");
+      await fs.mkdir(uploadDir, { recursive: true });
+      await fs.writeFile(path.join(uploadDir, safeName), buffer);
+    } catch {
+      // Serverless / read-only filesystem: DB record is already persisted and served via /api/uploads/[filename]
+    }
+
+    const url = `/api/uploads/${safeName}`;
     const { ipAddress } = await getRequestClientInfo();
     await recordAuditLog({
       actorId: user.id,
