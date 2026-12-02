@@ -71,21 +71,23 @@ export default async function TeamPage() {
         )}
 
         <div className="space-y-9">
-          {teams.map((team, tIdx) => (
-            <section key={team.id} className="space-y-4">
-              <Reveal>
-                <SectionHeader
-                  index={`0${tIdx + 1}`}
-                  eyebrow="Team Wing"
-                  title={team.name}
-                  description={team.description || undefined}
-                  action={
-                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 font-mono text-xs text-[#FFB347]">
-                      {team.members.length} {team.members.length === 1 ? "Member" : "Members"}
-                    </span>
-                  }
-                />
-              </Reveal>
+          {teams.map((team, tIdx) => {
+            const isFaculty = team.slug === "faculty-coordinator";
+            return (
+              <section key={team.id} className="space-y-4">
+                <Reveal>
+                  <SectionHeader
+                    index={`0${tIdx + 1}`}
+                    eyebrow={isFaculty ? "Mentorship & Advisory" : "Student Team Wing"}
+                    title={isFaculty ? "Faculty Coordinators" : team.name}
+                    description={team.description || undefined}
+                    action={
+                      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 font-mono text-xs text-[#FFB347]">
+                        {team.members.length} {team.members.length === 1 ? "Member" : "Members"}
+                      </span>
+                    }
+                  />
+                </Reveal>
 
               {team.members.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-5 text-xs text-[var(--text-secondary)]">
@@ -189,7 +191,8 @@ export default async function TeamPage() {
                 </div>
               )}
             </section>
-          ))}
+            );
+          })}
         </div>
       </div>
     </PublicShell>

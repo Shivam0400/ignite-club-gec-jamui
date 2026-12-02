@@ -30,6 +30,7 @@ export default async function HomePage() {
         featuredEvents={data.featuredEvents}
         featuredProjects={data.featuredProjects}
         learningResources={data.learningResources}
+        facultyCoordinators={data.facultyCoordinators}
         teamPreview={data.teamPreview}
       />
     </PublicShell>

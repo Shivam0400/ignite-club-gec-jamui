@@ -24,6 +24,7 @@ import {
   Linkedin,
   Clock,
   Layers,
+  GraduationCap,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { InnovationCore } from "@/components/InnovationCore";
@@ -123,6 +124,15 @@ interface HomeClientProps {
     estimatedTime: string | null;
     category: { name: string };
   }>;
+  facultyCoordinators: Array<{
+    id: string;
+    name: string;
+    designation: string;
+    department: string | null;
+    photoUrl: string | null;
+    githubUrl: string | null;
+    linkedinUrl: string | null;
+  }>;
   teamPreview: Array<{
     id: string;
     name: string;
@@ -160,6 +170,7 @@ export function HomeClient({
   featuredEvents,
   featuredProjects,
   learningResources,
+  facultyCoordinators,
   teamPreview,
 }: HomeClientProps) {
   const prefersReduced = useReducedMotion();
@@ -912,13 +923,111 @@ export function HomeClient({
       </section>
 
       {/* ============================================================
-          H. TEAM PREVIEW — LEADERSHIP & MENTORSHIP CARDS
+          H1. FACULTY COORDINATORS — MENTORSHIP & ADVISORY BOARD
+      ============================================================ */}
+      {facultyCoordinators.length > 0 && (
+        <section className="relative border-b border-[var(--border-subtle)]/70 bg-transparent py-12 sm:py-14">
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <SectionHeader
+                index="06"
+                eyebrow="Mentorship & Advisory"
+                title="Faculty"
+                highlight="Coordinators"
+                action={
+                  <Link
+                    href="/about"
+                    className="btn-ignite-secondary group px-4 py-2 text-xs font-semibold"
+                  >
+                    <GraduationCap className="h-3.5 w-3.5 text-[#22D3EE]" />
+                    About GEC Jamui Advisory
+                    <ArrowRight className="h-3.5 w-3.5 text-[#22D3EE] transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                }
+              />
+            </Reveal>
+
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {facultyCoordinators.map((fc, idx) => {
+                const vt = VIBRANT_THEMES[idx % VIBRANT_THEMES.length];
+                return (
+                  <Reveal key={fc.id} delay={idx * 0.04}>
+                    <SpotlightCard className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl p-5 text-center hover:-translate-y-1">
+                      <div
+                        aria-hidden="true"
+                        className={cn("absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r", vt.topBar)}
+                      />
+                      <div>
+                        <div className="mx-auto h-22 w-22 rounded-full border border-[#8B5CF6]/45 bg-gradient-to-br from-[#8B5CF6]/25 via-[#06B6D4]/20 to-transparent p-1 transition duration-300 group-hover:border-[#22D3EE]">
+                          <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                            {fc.photoUrl ? (
+                              <img
+                                src={fc.photoUrl}
+                                alt={fc.name}
+                                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                              />
+                            ) : (
+                              <div className="flex h-full w-full items-center justify-center font-heading text-xl font-bold text-[#A855F7]">
+                                {fc.name.slice(0, 2).toUpperCase()}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                        <h3 className="mt-3.5 font-heading text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                          {fc.name}
+                        </h3>
+                        <p className="mt-0.5 font-mono text-[11px] font-medium text-[#A855F7]">
+                          {fc.designation}
+                        </p>
+                        {fc.department && (
+                          <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                            {fc.department}
+                          </p>
+                        )}
+                      </div>
+                      {(fc.githubUrl || fc.linkedinUrl) && (
+                        <div className="mt-4 flex justify-center gap-2.5 border-t border-[var(--border-subtle)] pt-3">
+                          {fc.githubUrl && (
+                            <a
+                              href={fc.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`${fc.name} GitHub`}
+                              className="text-[var(--text-secondary)] transition hover:text-[#22D3EE]"
+                            >
+                              <Github className="h-4 w-4" />
+                            </a>
+                          )}
+                          {fc.linkedinUrl && (
+                            <a
+                              href={fc.linkedinUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`${fc.name} LinkedIn`}
+                              className="text-[var(--text-secondary)] transition hover:text-[#A855F7]"
+                            >
+                              <Linkedin className="h-4 w-4" />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </SpotlightCard>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ============================================================
+          H2. TEAM PREVIEW — STUDENT LEADERSHIP & WINGS ONLY
       ============================================================ */}
       <section className="relative border-b border-[var(--border-subtle)]/70 bg-[var(--bg-secondary)]/55 py-12 sm:py-16">
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
-              index="06"
+              index={facultyCoordinators.length > 0 ? "07" : "06"}
               eyebrow="Student Leadership & Wings"
               title="Meet the"
               highlight="Team"
@@ -938,10 +1047,10 @@ export function HomeClient({
             <div className="ignite-card mt-7 rounded-2xl p-8 text-center">
               <Users className="mx-auto h-9 w-9 text-[#22D3EE]" />
               <h3 className="mt-3 font-heading text-lg font-semibold text-[var(--text-primary)]">
-                Team Profiles Managed by Administrators
+                Student Team Profiles Managed by Administrators
               </h3>
               <p className="mx-auto mt-1.5 max-w-lg text-sm text-[var(--text-secondary)]">
-                Faculty Coordinators, Club Leads, Core Team, and Technical Wing profiles are added directly by authorized administrators without fabricated identities.
+                Student Club Leads, Core Team, and Technical Wing profiles are added directly by authorized administrators without fabricated identities.
               </p>
               <Link href="/team" className="btn-ignite-secondary mt-4 px-5 py-2 text-xs">
                 View Team Structure <ArrowRight className="h-3.5 w-3.5" />

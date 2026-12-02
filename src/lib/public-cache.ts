@@ -55,6 +55,7 @@ export const getCachedHomeData = unstable_cache(
       featuredEvents,
       featuredProjects,
       learningResources,
+      facultyCoordinators,
       teamPreview,
     ] = await Promise.all([
       prisma.pageContent.findUnique({ where: { slug: "home" } }),
@@ -87,9 +88,13 @@ export const getCachedHomeData = unstable_cache(
         take: 6,
       }),
       prisma.teamMember.findMany({
-        where: { published: true },
-        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }],
-        take: 4,
+        where: { published: true, team: { slug: "faculty-coordinator" } },
+        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { createdAt: "asc" }],
+      }),
+      prisma.teamMember.findMany({
+        where: { published: true, team: { slug: { not: "faculty-coordinator" } } },
+        orderBy: [{ featured: "desc" }, { sortOrder: "asc" }, { createdAt: "asc" }],
+        take: 8,
       }),
     ]);
 
@@ -107,10 +112,11 @@ export const getCachedHomeData = unstable_cache(
       })),
       featuredProjects,
       learningResources,
+      facultyCoordinators,
       teamPreview,
     };
   },
-  ["home-data-v1"],
+  ["home-data-v2"],
   { revalidate: 30, tags: ["public-content"] }
 );
 
