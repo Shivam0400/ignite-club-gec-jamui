@@ -72,15 +72,33 @@ html.light .dark-surface {
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    font-family: var(--font-chakra-petch), system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.01em;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
-    letter-spacing: -0.025em;
+  /* Cyber-geometric display typography ONLY for major headings */
+  h1, h2, .font-display {
+    font-family: var(--font-orbitron), var(--font-chakra-petch), system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 800;
+  }
+
+  /* Simpler geometric tech styling for sub-headings & card titles */
+  h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-chakra-petch), system-ui, sans-serif;
+    letter-spacing: 0.015em;
+    font-weight: 700;
+  }
+
+  h1.font-heading,
+  h2.font-heading {
+    font-family: var(--font-orbitron), var(--font-chakra-petch), system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
   code, pre, .font-mono {
@@ -119,6 +137,7 @@ html.light .dark-surface {
     background: linear-gradient(135deg, #ff6b2c 0%, #f97316 55%, #ea580c 100%);
     color: #ffffff;
     font-weight: 600;
+    letter-spacing: 0.04em;
     box-shadow:
       0 12px 28px -10px rgba(255, 107, 44, 0.52),
       inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
@@ -147,6 +166,7 @@ html.light .dark-surface {
     background-color: var(--bg-card);
     color: var(--text-primary);
     font-weight: 600;
+    letter-spacing: 0.03em;
     backdrop-filter: blur(10px);
     transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
   }
@@ -231,14 +251,32 @@ html.light .dark-surface {
   opacity: 1;
 }
 
-/* Text Gradients & Animations */
+/* Cyber Sliced Gradient Headings (inspired by geometric tech stencil + IGNITE flame palette) */
 .text-gradient-ignite {
-  background: linear-gradient(120deg, #ff6b2c 0%, #ffb347 50%, #ff6b2c 100%);
-  background-size: 200% auto;
+  background: linear-gradient(110deg, #ff6b2c 0%, #ffb347 38%, #ffe0b2 55%, #ff6b2c 100%);
+  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 18px rgba(255, 107, 44, 0.25));
   animation: ignite-shimmer 6s linear infinite;
+}
+
+html.light .text-gradient-ignite:not(.dark-surface .text-gradient-ignite) {
+  background: linear-gradient(110deg, #ea580c 0%, #d97706 45%, #9a3412 80%, #ea580c 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: none;
+}
+
+.cyber-heading-glow {
+  text-shadow: 0 0 28px rgba(255, 107, 44, 0.2);
+}
+
+html.light .cyber-heading-glow:not(.dark-surface .cyber-heading-glow) {
+  text-shadow: none;
 }
 
 @keyframes ignite-shimmer {
@@ -246,7 +284,7 @@ html.light .dark-surface {
     background-position: 0% center;
   }
   100% {
-    background-position: 200% center;
+    background-position: 220% center;
   }
 }
 

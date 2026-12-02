@@ -43,6 +43,45 @@ export function Reveal({
   );
 }
 
+export function CyberHeadingDecor({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("relative inline-block max-w-full", className)}>
+      {/* Cyber vertical laser lines + glowing nodes inspired by futuristic display lettering */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-3 left-[6%] h-7 w-[1.5px] bg-gradient-to-b from-transparent via-[#FF6B2C] to-[#FFB347] opacity-70"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-2 right-[14%] h-9 w-[1.5px] bg-gradient-to-b from-[#FFB347] via-[#FF6B2C]/70 to-transparent opacity-65"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-2.5 left-[28%] h-6 w-[1.5px] bg-gradient-to-t from-transparent via-[#FF6B2C]/80 to-transparent opacity-65"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-2.5 left-[18%] h-1.5 w-1.5 rounded-full bg-[#FF6B2C] shadow-[0_0_8px_#FF6B2C]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1 -right-2 h-1.5 w-1.5 rounded-full bg-[#FFB347] shadow-[0_0_8px_#FFB347]"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-1.5 right-[22%] h-1 w-1 rounded-full bg-[#FF6B2C]"
+      />
+      {children}
+    </div>
+  );
+}
+
 export function SectionHeader({
   index,
   eyebrow,
@@ -76,12 +115,16 @@ export function SectionHeader({
           )}
           <span>{eyebrow}</span>
         </div>
-        <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
-          {title}
-          {highlight && <span className="text-gradient-ignite"> {highlight}</span>}
-        </h2>
+        <div className="mt-2.5">
+          <CyberHeadingDecor>
+            <h2 className="cyber-heading-glow font-display text-xl leading-tight font-extrabold tracking-wider text-[var(--text-primary)] sm:text-2xl lg:text-3xl">
+              {title}
+              {highlight && <span className="text-gradient-ignite"> {highlight}</span>}
+            </h2>
+          </CyberHeadingDecor>
+        </div>
         {description && (
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+          <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             {description}
           </p>
         )}

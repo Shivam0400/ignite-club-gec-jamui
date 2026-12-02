@@ -29,6 +29,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { InnovationCore } from "@/components/InnovationCore";
 import {
   AnimatedCounter,
+  CyberHeadingDecor,
   Reveal,
   SectionHeader,
   SpotlightCard,
@@ -188,15 +189,21 @@ export function HomeClient({
               </motion.div>
 
               {/* Dramatic Display Headline */}
-              <motion.h1
+              <motion.div
                 initial={prefersReduced ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.08 }}
-                className="mt-5 font-heading text-4xl leading-[1.02] font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl xl:text-[68px]"
+                className="mt-5"
               >
-                <span className="block">{cms.hero.titleLine1}</span>
-                <span className="text-gradient-ignite mt-1 block">{cms.hero.titleLine2}</span>
-              </motion.h1>
+                <CyberHeadingDecor>
+                  <h1 className="cyber-heading-glow font-display text-3xl leading-[1.08] font-extrabold tracking-wider text-[var(--text-primary)] sm:text-5xl xl:text-[54px]">
+                    <span className="block">{cms.hero.titleLine1}</span>
+                    <span className="text-gradient-ignite mt-1.5 block">
+                      {cms.hero.titleLine2}
+                    </span>
+                  </h1>
+                </CyberHeadingDecor>
+              </motion.div>
 
               {/* Staggered Mono Tagline Reveal */}
               <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2 font-mono text-sm font-medium tracking-wide text-[#FFB347] sm:text-base lg:justify-start">
@@ -313,9 +320,13 @@ export function HomeClient({
                 <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B2C] uppercase">
                   01 / About IGNITE
                 </span>
-                <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-                  {cms.intro.heading}
-                </h2>
+                <div className="mt-2.5">
+                  <CyberHeadingDecor>
+                    <h2 className="cyber-heading-glow font-display text-2xl leading-tight font-extrabold tracking-wider text-[var(--text-primary)] sm:text-3xl">
+                      {cms.intro.heading}
+                    </h2>
+                  </CyberHeadingDecor>
+                </div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                 {cms.intro.summary}
@@ -977,9 +988,13 @@ export function HomeClient({
                   <Sparkles className="h-3.5 w-3.5 text-[#FF6B2C]" />
                   IGNITE TECHNICAL &amp; INNOVATION CLUB
                 </span>
-                <h2 className="mt-4 font-heading text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
-                  {cms.cta.heading}
-                </h2>
+                <div className="mt-4">
+                  <CyberHeadingDecor>
+                    <h2 className="cyber-heading-glow font-display text-2xl leading-tight font-extrabold tracking-wider text-[#F8FAFC] sm:text-4xl">
+                      {cms.cta.heading}
+                    </h2>
+                  </CyberHeadingDecor>
+                </div>
                 <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-[#A1AFC0] sm:text-base">
                   {cms.cta.supportingText}
                 </p>

@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { CyberHeadingDecor } from "@/components/MotionPrimitives";
 import { cn } from "@/lib/utils";
 
 interface PageHeroBannerProps {
@@ -65,11 +66,15 @@ export function PageHeroBanner({
               <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B2C]" />
               {eyebrow}
             </div>
-            <h1 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-              {title}
-              {highlight && <span className="text-gradient-ignite"> {highlight}</span>}
-            </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            <div className="mt-3.5">
+              <CyberHeadingDecor>
+                <h1 className="cyber-heading-glow font-display text-2xl leading-tight font-extrabold tracking-wider text-[var(--text-primary)] sm:text-4xl lg:text-[42px]">
+                  {title}
+                  {highlight && <span className="text-gradient-ignite"> {highlight}</span>}
+                </h1>
+              </CyberHeadingDecor>
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
               {description}
             </p>
           </motion.div>
