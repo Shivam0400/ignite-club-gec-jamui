@@ -29,6 +29,8 @@ const CENTER_LINKS = [
   { href: "/projects", label: "Projects" },
   { href: "/learning-hub", label: "Learning Hub" },
   { href: "/team", label: "Team" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/leaderboard", label: "Leaderboard" },
 ];
 
 export function Navbar({
@@ -41,7 +43,7 @@ export function Navbar({
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -63,31 +65,31 @@ export function Navbar({
         className={cn(
           "sticky top-0 z-50 w-full transition-all duration-300",
           scrolled
-            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 shadow-lg backdrop-blur-xl"
-            : "border-b border-transparent bg-[var(--bg-primary)]/65 backdrop-blur-md"
+            ? "border-b border-[var(--border-subtle)] bg-[var(--bg-primary)]/90 shadow-lg shadow-black/20 backdrop-blur-xl"
+            : "border-b border-[var(--border-subtle)]/40 bg-[var(--bg-primary)]/75 backdrop-blur-lg"
         )}
       >
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left: Official Logo */}
-          <Link href="/" className="group flex items-center gap-3 focus:outline-none">
-            <BrandLogo
-              size={42}
-              src={logoUrl}
-              priority
-              className="transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="flex flex-col">
-              <span className="font-heading text-base font-bold tracking-wider text-[var(--text-primary)] sm:text-lg">
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5 focus:outline-none">
+            <div className="rounded-full p-0.5 transition-transform duration-300 group-hover:scale-105">
+              <BrandLogo size={38} src={logoUrl} priority className="border border-[#FF6B2C]/60" />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-heading text-sm font-bold tracking-wider text-[var(--text-primary)] sm:text-base">
                 {clubName.includes("IGNITE") ? "IGNITE" : clubName}
               </span>
-              <span className="font-mono text-[10px] tracking-widest text-[#FF6B2C] uppercase">
+              <span className="mt-0.5 font-mono text-[9.5px] font-semibold tracking-[0.18em] text-[#FF6B2C] uppercase">
                 GEC Jamui
               </span>
             </div>
           </Link>
 
-          {/* Center Navigation */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+          {/* Center Navigation Pill */}
+          <nav
+            className="hidden items-center gap-0.5 rounded-full border border-[var(--border-subtle)]/75 bg-[var(--bg-secondary)]/75 px-1.5 py-1 backdrop-blur-md xl:flex"
+            aria-label="Main navigation"
+          >
             {CENTER_LINKS.map((item) => {
               const active = isActive(item.href);
               return (
@@ -95,66 +97,62 @@ export function Navbar({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "relative px-3.5 py-2 text-sm font-medium transition-colors",
+                    "relative rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
                     active
                       ? "text-[var(--text-primary)]"
                       : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                   )}
                 >
-                  {item.label}
                   {active && (
                     <motion.span
-                      layoutId="navbar-active-indicator"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-[#FF6B2C] to-[#FFB347]"
+                      layoutId="navbar-active-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/14"
                     />
                   )}
+                  <span className="relative z-10">{item.label}</span>
                 </Link>
               );
             })}
-            <Link
-              href="/gallery"
-              className={cn(
-                "relative px-3 py-2 text-sm font-medium transition-colors",
-                isActive("/gallery")
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              )}
-            >
-              Gallery
-            </Link>
-            <Link
-              href="/leaderboard"
-              className={cn(
-                "relative px-3 py-2 text-sm font-medium transition-colors",
-                isActive("/leaderboard")
-                  ? "text-[var(--text-primary)]"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              )}
-            >
-              Leaderboard
-            </Link>
+          </nav>
+
+          {/* Compact Nav for lg screens (1024px - 1279px) */}
+          <nav className="hidden items-center gap-1 lg:flex xl:hidden" aria-label="Main navigation">
+            {CENTER_LINKS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "relative rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors",
+                    active
+                      ? "bg-[#FF6B2C]/15 text-[#FF6B2C]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right Actions + Theme Toggle */}
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <ThemeToggle />
             {user ? (
               <>
                 {isAdminPortalRole(user.role) && (
                   <Link
                     href="/admin"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF6B2C]/40 bg-[#FF6B2C]/10 px-3 py-2 text-xs font-semibold text-[#FFB347] transition hover:bg-[#FF6B2C]/20"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#FF6B2C]/40 bg-[#FF6B2C]/10 px-3 py-1.5 text-xs font-semibold text-[#FFB347] transition hover:bg-[#FF6B2C]/20"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
                     Admin
                   </Link>
                 )}
-                <Link
-                  href="/dashboard"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#FF6B2C] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#FF6B2C]/20 transition hover:bg-[#ff7d45]"
-                >
-                  <LayoutDashboard className="h-4 w-4" />
+                <Link href="/dashboard" className="btn-ignite-primary px-3.5 py-1.5 text-xs">
+                  <LayoutDashboard className="h-3.5 w-3.5" />
                   Portal
                 </Link>
               </>
@@ -162,16 +160,13 @@ export function Navbar({
               <>
                 <Link
                   href="/login"
-                  className="rounded-lg px-4 py-2 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+                  className="rounded-lg border border-transparent px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] transition hover:border-[var(--border-subtle)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                 >
                   Login
                 </Link>
-                <Link
-                  href="/join"
-                  className="group inline-flex items-center gap-1.5 rounded-lg bg-[#FF6B2C] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#FF6B2C]/20 transition hover:bg-[#ff7d45]"
-                >
+                <Link href="/join" className="btn-ignite-primary group px-4 py-2 text-xs">
                   Join IGNITE
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </>
             )}
@@ -183,7 +178,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] transition hover:border-[#FF6B2C]/60"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileOpen}
             >
@@ -200,34 +195,34 @@ export function Navbar({
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22 }}
-              className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)] lg:hidden"
+              className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-secondary)]/98 backdrop-blur-xl lg:hidden"
             >
               <div className="space-y-1 px-4 py-4">
-                {[
-                  ...CENTER_LINKS,
-                  { href: "/gallery", label: "Gallery" },
-                  { href: "/leaderboard", label: "Leaderboard" },
-                  { href: "/contact", label: "Contact" },
-                ].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                      "block rounded-lg px-3.5 py-2.5 text-sm font-medium transition",
-                      isActive(item.href)
-                        ? "bg-[#FF6B2C]/15 text-[#FF6B2C]"
-                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <div className="mt-4 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-4">
+                <div className="grid grid-cols-2 gap-1.5">
+                  {[...CENTER_LINKS, { href: "/contact", label: "Contact" }].map((item) => {
+                    const active = isActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={cn(
+                          "rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
+                          active
+                            ? "border border-[#FF6B2C]/35 bg-[#FF6B2C]/15 text-[#FF6B2C]"
+                            : "border border-transparent bg-[var(--bg-card)]/60 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+                <div className="mt-3 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-3">
                   {user ? (
                     <>
                       <Link
                         href="/dashboard"
-                        className="flex items-center justify-center gap-2 rounded-lg bg-[#FF6B2C] px-4 py-2.5 text-sm font-semibold text-white"
+                        className="btn-ignite-primary px-4 py-2.5 text-sm"
                       >
                         <LayoutDashboard className="h-4 w-4" />
                         Member Portal
@@ -235,7 +230,7 @@ export function Navbar({
                       {isAdminPortalRole(user.role) && (
                         <Link
                           href="/admin"
-                          className="flex items-center justify-center gap-2 rounded-lg border border-[#FF6B2C]/40 bg-[var(--bg-card)] px-4 py-2.5 text-sm font-semibold text-[#FFB347]"
+                          className="btn-ignite-secondary px-4 py-2.5 text-sm text-[#FFB347]"
                         >
                           <ShieldCheck className="h-4 w-4" />
                           Admin Dashboard
@@ -243,20 +238,14 @@ export function Navbar({
                       )}
                     </>
                   ) : (
-                    <>
-                      <Link
-                        href="/login"
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-2.5 text-center text-sm font-medium text-[var(--text-primary)]"
-                      >
+                    <div className="grid grid-cols-2 gap-2">
+                      <Link href="/login" className="btn-ignite-secondary px-4 py-2.5 text-sm">
                         Login
                       </Link>
-                      <Link
-                        href="/join"
-                        className="rounded-lg bg-[#FF6B2C] px-4 py-2.5 text-center text-sm font-semibold text-white"
-                      >
+                      <Link href="/join" className="btn-ignite-primary px-4 py-2.5 text-sm">
                         Join IGNITE
                       </Link>
-                    </>
+                    </div>
                   )}
                 </div>
               </div>

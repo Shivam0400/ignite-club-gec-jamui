@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { Calendar } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { EventsExplorer } from "@/components/EventsExplorer";
 
 export const dynamic = "force-dynamic";
@@ -28,23 +30,34 @@ export default async function EventsPage() {
     prisma.eventCategory.findMany({ orderBy: { name: "asc" } }),
   ]);
 
+  const openCount = events.filter((e) => e.registrationOpen).length;
+
   return (
     <PublicShell>
-      <section className="border-b border-[#263548] bg-[#080B12] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold tracking-widest text-[#FF6B2C] uppercase">
-            Events &amp; Programs
-          </span>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#F8FAFC] sm:text-5xl">
-            Hackathons, Workshops &amp; Contests
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-[#A1AFC0]">
-            Explore upcoming technical events, register solo or as a team, and receive verified registration passes inside your member portal.
-          </p>
-        </div>
-      </section>
+      <PageHeroBanner
+        eyebrow="Events & Programs"
+        title="Hackathons, Workshops &"
+        highlight="Contests"
+        description="Explore upcoming technical events, register solo or as a team, and receive verified registration passes inside your member portal."
+        breadcrumbLabel="Events"
+        rightSlot={
+          <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-3 backdrop-blur-md">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF6B2C]/35 bg-[#FF6B2C]/12 text-[#FF6B2C]">
+              <Calendar className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                {events.length} Events &bull; {openCount} Open
+              </p>
+              <p className="font-mono text-[11px] text-[var(--text-secondary)]">
+                {categories.length} Program Categories
+              </p>
+            </div>
+          </div>
+        }
+      />
 
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <EventsExplorer
           events={events.map((e) => ({
             ...e,

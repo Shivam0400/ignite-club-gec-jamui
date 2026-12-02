@@ -62,12 +62,16 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
 
   const navContent = (
     <div className="flex h-full flex-col justify-between p-4">
-      <div className="space-y-6">
+      <div className="space-y-5">
         <Link href="/" className="flex items-center gap-3 px-2">
-          <BrandLogo size={38} />
+          <BrandLogo size={38} className="border-[#FF6B2C]/60" />
           <div>
-            <p className="font-heading text-sm font-bold text-[#F8FAFC]">IGNITE Portal</p>
-            <p className="font-mono text-[10px] text-[#FFB347]">GEC Jamui</p>
+            <p className="font-heading text-sm font-bold text-[var(--text-primary)]">
+              IGNITE Portal
+            </p>
+            <p className="font-mono text-[10px] tracking-widest text-[#FF6B2C] uppercase">
+              GEC Jamui
+            </p>
           </div>
         </Link>
 
@@ -85,8 +89,8 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
                 className={cn(
                   "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
                   active
-                    ? "bg-[#FF6B2C]/15 text-[#FF6B2C] border border-[#FF6B2C]/30"
-                    : "text-[#A1AFC0] hover:bg-[#192536] hover:text-white"
+                    ? "border border-[#FF6B2C]/35 bg-[#FF6B2C]/15 text-[#FF6B2C]"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
                 )}
               >
                 <span className="flex items-center gap-3">
@@ -104,10 +108,10 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
         </nav>
 
         {isAdminPortalRole(user.role) && (
-          <div className="border-t border-[#263548] pt-4">
+          <div className="border-t border-[var(--border-subtle)] pt-4">
             <Link
               href="/admin"
-              className="flex items-center gap-2.5 rounded-xl border border-[#FFB347]/40 bg-[#FFB347]/10 px-3.5 py-2.5 text-xs font-semibold text-[#FFB347] hover:bg-[#FFB347]/20"
+              className="flex items-center gap-2.5 rounded-xl border border-[#FFB347]/40 bg-[#FFB347]/10 px-3.5 py-2.5 text-xs font-semibold text-[#FFB347] transition hover:bg-[#FFB347]/20"
             >
               <ShieldCheck className="h-4 w-4" />
               Switch to Admin Portal
@@ -116,17 +120,17 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
         )}
       </div>
 
-      <div className="space-y-2 border-t border-[#263548] pt-4">
+      <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs text-[#A1AFC0] hover:bg-[#192536] hover:text-white"
+          className="flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs text-[var(--text-secondary)] transition hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
         >
           <Home className="h-4 w-4" /> Public Website
         </Link>
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs text-[#EF4444] hover:bg-[#EF4444]/10"
+          className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs text-[#EF4444] transition hover:bg-[#EF4444]/10"
         >
           <LogOut className="h-4 w-4" /> Sign Out
         </button>
@@ -135,37 +139,37 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
   );
 
   return (
-    <div className="flex min-h-screen bg-[#080B12]">
+    <div className="flex min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-[#263548] bg-[#0D1420] lg:block">
+      <aside className="hidden w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)] lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{navContent}</div>
       </aside>
 
-      {/* Mobile Header + Drawer */}
-      <div className="flex flex-1 flex-col min-w-0">
-        <header className="flex h-16 items-center justify-between border-b border-[#263548] bg-[#0D1420]/90 px-4 backdrop-blur-md lg:px-8">
+      {/* Main Content Area */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)]/90 px-4 backdrop-blur-xl lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-[#263548] bg-[#121C2A] p-2 text-white lg:hidden"
+              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 text-[var(--text-primary)] lg:hidden"
               aria-label="Open portal menu"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="font-mono text-xs text-[#A1AFC0]">
-              ROLE: <span className="text-[#FFB347]">{user.role}</span> &bull; STATUS:{" "}
+            <div className="font-mono text-xs text-[var(--text-secondary)]">
+              ROLE: <span className="font-semibold text-[#FFB347]">{user.role}</span> &bull; STATUS:{" "}
               <span className={user.status === "ACTIVE" ? "text-[#22C55E]" : "text-[#F59E0B]"}>
                 {user.status}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <ThemeToggle />
             <Link
               href="/dashboard/notifications"
-              className="relative rounded-lg border border-[#263548] bg-[#121C2A] p-2 text-[#A1AFC0] hover:text-white"
+              className="relative rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2 text-[var(--text-secondary)] transition hover:border-[#FF6B2C]/50 hover:text-[var(--text-primary)]"
               aria-label="Notifications"
             >
               <Bell className="h-4 w-4" />
@@ -173,7 +177,7 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
                 <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-[#FF6B2C]" />
               )}
             </Link>
-            <span className="hidden text-xs font-medium text-[#F8FAFC] sm:inline">
+            <span className="hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] sm:inline">
               {user.profile?.fullName || user.email}
             </span>
           </div>
@@ -189,7 +193,7 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
           </div>
         )}
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-7">{children}</main>
       </div>
 
       <AnimatePresence>
@@ -198,18 +202,18 @@ export function PortalShell({ user, unreadCount = 0, children }: PortalShellProp
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex bg-black/70 lg:hidden"
+            className="fixed inset-0 z-50 flex bg-black/70 backdrop-blur-xs lg:hidden"
           >
             <motion.aside
               initial={{ x: -260 }}
               animate={{ x: 0 }}
               exit={{ x: -260 }}
-              className="relative h-full w-64 border-r border-[#263548] bg-[#0D1420]"
+              className="relative h-full w-64 overflow-y-auto border-r border-[var(--border-subtle)] bg-[var(--bg-secondary)]"
             >
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="absolute top-3 right-3 rounded-lg p-1.5 text-[#A1AFC0]"
+                className="absolute top-3 right-3 rounded-lg p-1.5 text-[var(--text-secondary)]"
                 aria-label="Close menu"
               >
                 <X className="h-5 w-5" />

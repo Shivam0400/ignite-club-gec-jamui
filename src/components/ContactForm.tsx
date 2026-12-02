@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Loader2, Send, CheckCircle2 } from "lucide-react";
 import { useToast } from "@/components/Providers";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 
 export function ContactForm() {
   const { toast } = useToast();
@@ -43,25 +44,27 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="ignite-card rounded-2xl border-[#22C55E]/40 p-8 text-center">
+      <SpotlightCard className="rounded-2xl border-[#22C55E]/40 p-8 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-[#22C55E]" />
-        <h3 className="mt-3 font-heading text-xl font-bold text-[#F8FAFC]">Message Received</h3>
-        <p className="mt-2 text-sm text-[#A1AFC0]">
+        <h3 className="mt-3 font-heading text-xl font-bold text-[var(--text-primary)]">
+          Message Received
+        </h3>
+        <p className="mt-2 text-sm text-[var(--text-secondary)]">
           Your message has been saved and will be reviewed by the IGNITE team.
         </p>
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-6 rounded-xl bg-[#192536] px-5 py-2.5 text-xs font-semibold text-white"
+          className="btn-ignite-secondary mt-6 px-5 py-2.5 text-xs"
         >
           Send Another Message
         </button>
-      </div>
+      </SpotlightCard>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="ignite-card space-y-4 rounded-2xl p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="ignite-card space-y-4 rounded-2xl p-6 sm:p-7">
       {/* Honeypot anti-spam trap */}
       <input
         type="text"
@@ -75,52 +78,52 @@ export function ContactForm() {
       />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="text-xs font-medium text-[#A1AFC0]">Full Name *</label>
+          <label className="text-xs font-medium text-[var(--text-secondary)]">Full Name *</label>
           <input
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="mt-1.5 w-full rounded-xl border border-[#263548] bg-[#080B12] px-3.5 py-2.5 text-sm text-white focus:border-[#FF6B2C] focus:outline-none"
+            className="ignite-input mt-1.5 px-3.5 py-2.5 text-sm"
           />
         </div>
         <div>
-          <label className="text-xs font-medium text-[#A1AFC0]">Email Address *</label>
+          <label className="text-xs font-medium text-[var(--text-secondary)]">Email Address *</label>
           <input
             required
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1.5 w-full rounded-xl border border-[#263548] bg-[#080B12] px-3.5 py-2.5 text-sm text-white focus:border-[#FF6B2C] focus:outline-none"
+            className="ignite-input mt-1.5 px-3.5 py-2.5 text-sm"
           />
         </div>
       </div>
       <div>
-        <label className="text-xs font-medium text-[#A1AFC0]">Subject *</label>
+        <label className="text-xs font-medium text-[var(--text-secondary)]">Subject *</label>
         <input
           required
           value={subject}
           onChange={(e) => setSubject(e.target.value)}
           placeholder="Event inquiry, sponsorship, collaboration, or support"
-          className="mt-1.5 w-full rounded-xl border border-[#263548] bg-[#080B12] px-3.5 py-2.5 text-sm text-white focus:border-[#FF6B2C] focus:outline-none"
+          className="ignite-input mt-1.5 px-3.5 py-2.5 text-sm"
         />
       </div>
       <div>
-        <label className="text-xs font-medium text-[#A1AFC0]">Message *</label>
+        <label className="text-xs font-medium text-[var(--text-secondary)]">Message *</label>
         <textarea
           required
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Write your message..."
-          className="mt-1.5 w-full rounded-xl border border-[#263548] bg-[#080B12] px-3.5 py-2.5 text-sm text-white focus:border-[#FF6B2C] focus:outline-none"
+          className="ignite-input mt-1.5 px-3.5 py-2.5 text-sm"
         />
       </div>
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B2C] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#ff7d45] disabled:opacity-60"
+        className="btn-ignite-primary w-full px-6 py-3 text-sm disabled:opacity-60"
       >
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
         Send Message

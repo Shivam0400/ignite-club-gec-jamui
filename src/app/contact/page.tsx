@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { PublicShell, getSiteSettings } from "@/components/PublicShell";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { ContactForm } from "@/components/ContactForm";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -16,52 +18,54 @@ export default async function ContactPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-[#263548] bg-[#080B12] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold tracking-widest text-[#FF6B2C] uppercase">
-            Get In Touch
-          </span>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#F8FAFC] sm:text-5xl">
-            Contact IGNITE
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-[#A1AFC0]">
-            Questions about membership, campus hackathons, technical speaker sessions, or collaborations? Send us a direct message.
-          </p>
-        </div>
-      </section>
+      <PageHeroBanner
+        eyebrow="Get In Touch"
+        title="Contact"
+        highlight="IGNITE"
+        description="Questions about membership, campus hackathons, technical speaker sessions, or collaborations? Send us a direct message."
+        breadcrumbLabel="Contact"
+      />
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-12 lg:px-8">
         <div className="space-y-5 lg:col-span-5">
-          <div className="ignite-card rounded-2xl p-6">
-            <h2 className="font-heading text-xl font-bold text-[#F8FAFC]">Official Channels</h2>
-            <div className="mt-5 space-y-4 text-sm text-[#A1AFC0]">
+          <SpotlightCard className="rounded-2xl p-6">
+            <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+              Official Channels
+            </h2>
+            <div className="mt-5 space-y-4 text-sm text-[var(--text-secondary)]">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#FF6B2C]" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FF6B2C]/35 bg-[#FF6B2C]/10 text-[#FF6B2C]">
+                  <MapPin className="h-4 w-4" />
+                </div>
                 <div>
-                  <p className="font-semibold text-[#F8FAFC]">Campus Address</p>
+                  <p className="font-semibold text-[var(--text-primary)]">Campus Address</p>
                   <p>{settings.collegeAddress}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#FFB347]" />
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#FFB347]/35 bg-[#FFB347]/10 text-[#FFB347]">
+                  <Mail className="h-4 w-4" />
+                </div>
                 <div>
-                  <p className="font-semibold text-[#F8FAFC]">Email</p>
-                  <a href={`mailto:${settings.contactEmail}`} className="hover:text-white">
+                  <p className="font-semibold text-[var(--text-primary)]">Email</p>
+                  <a href={`mailto:${settings.contactEmail}`} className="hover:text-[#FF6B2C]">
                     {settings.contactEmail}
                   </a>
                 </div>
               </div>
               {settings.contactPhone && (
                 <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#22C55E]" />
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#22C55E]/35 bg-[#22C55E]/10 text-[#22C55E]">
+                    <Phone className="h-4 w-4" />
+                  </div>
                   <div>
-                    <p className="font-semibold text-[#F8FAFC]">Phone</p>
+                    <p className="font-semibold text-[var(--text-primary)]">Phone</p>
                     <p>{settings.contactPhone}</p>
                   </div>
                 </div>
               )}
             </div>
-          </div>
+          </SpotlightCard>
         </div>
 
         <div className="lg:col-span-7">

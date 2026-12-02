@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Award, Medal, Trophy } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 
 export const dynamic = "force-dynamic";
 
@@ -62,37 +64,46 @@ export default async function LeaderboardPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-[#263548] bg-[#080B12] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold tracking-widest text-[#FF6B2C] uppercase">
-            Merit &amp; Contributions
-          </span>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#F8FAFC] sm:text-5xl">
-            Coding &amp; Contribution Leaderboard
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-[#A1AFC0]">
-            Verified rankings calculated exclusively from recorded achievements, approved projects, event attendance, and authorized administrator awards.
-          </p>
-        </div>
-      </section>
-
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="lg:col-span-8">
-          {rankings.length === 0 ? (
-            <div className="ignite-card rounded-2xl p-12 text-center">
-              <Trophy className="mx-auto h-10 w-10 text-[#FFB347]" />
-              <h2 className="mt-3 font-heading text-xl font-semibold text-[#F8FAFC]">
-                No Recorded Achievements Yet
-              </h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#A1AFC0]">
-                IGNITE never displays fabricated rankings or scores. Points appear here automatically as members compete, ship approved projects, and earn verified awards.
+      <PageHeroBanner
+        eyebrow="Merit & Contributions"
+        title="Coding & Contribution"
+        highlight="Leaderboard"
+        description="Verified rankings calculated exclusively from recorded achievements, approved projects, event attendance, and authorized administrator awards."
+        breadcrumbLabel="Leaderboard"
+        rightSlot={
+          <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-3 backdrop-blur-md">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FFB347]/35 bg-[#FFB347]/12 text-[#FFB347]">
+              <Trophy className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                {rankings.length} Ranked
+              </p>
+              <p className="font-mono text-[11px] text-[var(--text-secondary)]">
+                {rules.length} Active Point Rules
               </p>
             </div>
+          </div>
+        }
+      />
+
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-8">
+          {rankings.length === 0 ? (
+            <SpotlightCard className="rounded-2xl p-10 text-center">
+              <Trophy className="mx-auto h-10 w-10 text-[#FFB347]" />
+              <h2 className="mt-3 font-heading text-xl font-semibold text-[var(--text-primary)]">
+                No Recorded Achievements Yet
+              </h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-[var(--text-secondary)]">
+                IGNITE never displays fabricated rankings or scores. Points appear here automatically as members compete, ship approved projects, and earn verified awards.
+              </p>
+            </SpotlightCard>
           ) : (
             <div className="ignite-card overflow-hidden rounded-2xl">
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-[#263548] bg-[#0D1420] font-mono text-xs text-[#A1AFC0]">
+                  <thead className="border-b border-[var(--border-subtle)] bg-[var(--bg-secondary)] font-mono text-xs text-[var(--text-secondary)]">
                     <tr>
                       <th className="px-5 py-3.5">Rank</th>
                       <th className="px-5 py-3.5">Member</th>
@@ -100,17 +111,19 @@ export default async function LeaderboardPage() {
                       <th className="px-5 py-3.5 text-right">Points</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#263548]">
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
                     {rankings.map((r, i) => (
-                      <tr key={r.userId} className="hover:bg-[#192536]/40">
-                        <td className="px-5 py-4 font-mono font-bold text-[#FFB347]">#{i + 1}</td>
-                        <td className="px-5 py-4">
-                          <p className="font-semibold text-[#F8FAFC]">{r.fullName}</p>
-                          <p className="text-xs text-[#A1AFC0]">
+                      <tr key={r.userId} className="transition hover:bg-[var(--bg-elevated)]/45">
+                        <td className="px-5 py-3.5 font-mono font-bold text-[#FFB347]">
+                          #{i + 1}
+                        </td>
+                        <td className="px-5 py-3.5">
+                          <p className="font-semibold text-[var(--text-primary)]">{r.fullName}</p>
+                          <p className="text-xs text-[var(--text-secondary)]">
                             {[r.department, r.academicYear].filter(Boolean).join(" • ") || "GEC Jamui"}
                           </p>
                         </td>
-                        <td className="px-5 py-4">
+                        <td className="px-5 py-3.5">
                           <div className="flex flex-wrap gap-1">
                             {r.badges.map((b) => (
                               <span
@@ -122,7 +135,7 @@ export default async function LeaderboardPage() {
                             ))}
                           </div>
                         </td>
-                        <td className="px-5 py-4 text-right font-mono text-base font-bold text-[#FF6B2C]">
+                        <td className="px-5 py-3.5 text-right font-mono text-base font-bold text-[#FF6B2C]">
                           {r.totalPoints}
                         </td>
                       </tr>
@@ -135,23 +148,25 @@ export default async function LeaderboardPage() {
         </div>
 
         <aside className="lg:col-span-4">
-          <div className="ignite-card rounded-2xl p-6">
-            <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-[#F8FAFC]">
+          <SpotlightCard className="rounded-2xl p-5 sm:p-6">
+            <h2 className="flex items-center gap-2 font-heading text-lg font-bold text-[var(--text-primary)]">
               <Award className="h-5 w-5 text-[#FF6B2C]" /> Points System Rules
             </h2>
-            <p className="mt-1 text-xs text-[#A1AFC0]">
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Configurable by Super Admin &amp; Club Administrators.
             </p>
-            <div className="mt-5 space-y-3">
+            <div className="mt-4 space-y-2.5">
               {rules.map((rule) => (
                 <div
                   key={rule.id}
-                  className="flex items-start justify-between gap-3 rounded-xl border border-[#263548] bg-[#080B12] p-3.5"
+                  className="flex items-start justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/70 p-3.5"
                 >
                   <div>
-                    <p className="text-xs font-semibold text-[#F8FAFC]">{rule.label}</p>
+                    <p className="text-xs font-semibold text-[var(--text-primary)]">{rule.label}</p>
                     {rule.description && (
-                      <p className="mt-0.5 text-[11px] text-[#A1AFC0]">{rule.description}</p>
+                      <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                        {rule.description}
+                      </p>
                     )}
                   </div>
                   <span className="shrink-0 rounded-md bg-[#FF6B2C]/15 px-2 py-1 font-mono text-xs font-bold text-[#FF6B2C]">
@@ -160,7 +175,7 @@ export default async function LeaderboardPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </SpotlightCard>
         </aside>
       </div>
     </PublicShell>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, BookText, ExternalLink, Github, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
+import { SpotlightCard } from "@/components/MotionPrimitives";
 import { formatDate, safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -37,36 +38,38 @@ export default async function ProjectDetailPage({
 
   return (
     <PublicShell>
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#A1AFC0] hover:text-white"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 font-mono text-xs font-medium text-[var(--text-secondary)] transition hover:border-[#FF6B2C]/50 hover:text-[var(--text-primary)]"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Projects
+          <ArrowLeft className="h-3.5 w-3.5" /> Back to Projects
         </Link>
 
-        <div className="ignite-card mt-6 overflow-hidden rounded-2xl p-6 sm:p-8">
+        <SpotlightCard className="mt-5 overflow-hidden rounded-2xl p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <span className="rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/10 px-3 py-1 font-mono text-xs text-[#FFB347]">
+            <span className="rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/12 px-3 py-1 font-mono text-xs font-semibold text-[#FFB347]">
               {project.category}
             </span>
-            <span className="font-mono text-xs text-[#A1AFC0]">
+            <span className="font-mono text-xs text-[var(--text-secondary)]">
               Submitted {formatDate(project.submittedAt)}
             </span>
           </div>
 
-          <h1 className="mt-4 font-heading text-3xl font-bold text-[#F8FAFC] sm:text-4xl">
+          <h1 className="mt-3 font-heading text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
             {project.title}
           </h1>
-          <p className="mt-3 text-base text-[#A1AFC0]">{project.shortDescription}</p>
+          <p className="mt-2.5 text-base leading-relaxed text-[var(--text-secondary)]">
+            {project.shortDescription}
+          </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#263548] bg-[#192536] px-4 py-2.5 text-xs font-semibold text-white hover:border-[#FF6B2C]/50"
+                className="btn-ignite-secondary px-4 py-2 text-xs"
               >
                 <Github className="h-4 w-4" /> GitHub Repository
               </a>
@@ -76,7 +79,7 @@ export default async function ProjectDetailPage({
                 href={project.liveDemoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FF6B2C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#ff7d45]"
+                className="btn-ignite-primary px-5 py-2 text-xs"
               >
                 <ExternalLink className="h-4 w-4" /> Live Demo
               </a>
@@ -86,7 +89,7 @@ export default async function ProjectDetailPage({
                 href={project.documentationUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#263548] bg-[#0D1420] px-4 py-2.5 text-xs font-semibold text-[#FFB347]"
+                className="btn-ignite-secondary px-4 py-2 text-xs text-[#FFB347]"
               >
                 <BookText className="h-4 w-4" /> Documentation
               </a>
@@ -94,28 +97,45 @@ export default async function ProjectDetailPage({
           </div>
 
           {project.thumbnailUrl && (
-            <div className="mt-8 overflow-hidden rounded-xl border border-[#263548]">
-              <img src={project.thumbnailUrl} alt={project.title} className="max-h-[420px] w-full object-cover" />
+            <div className="dark-surface mt-6 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[#080B12] shadow-lg">
+              <div className="flex items-center justify-between gap-2 border-b border-[#1E293B] bg-[#0F172A] px-3.5 py-2">
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]/80" />
+                </div>
+                <span className="truncate font-mono text-[10px] text-[#94A3B8]">
+                  {project.liveDemoUrl || project.title}
+                </span>
+                <span className="h-2.5 w-6 shrink-0" />
+              </div>
+              <img
+                src={project.thumbnailUrl}
+                alt={project.title}
+                className="max-h-[440px] w-full object-cover object-top"
+              />
             </div>
           )}
 
-          <div className="mt-8 space-y-6">
+          <div className="mt-6 space-y-6">
             <div>
-              <h2 className="font-heading text-xl font-semibold text-[#F8FAFC]">Architecture &amp; Details</h2>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#A1AFC0]">
+              <h2 className="font-heading text-xl font-bold text-[var(--text-primary)]">
+                Architecture &amp; Details
+              </h2>
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[var(--text-secondary)]">
                 {project.fullDescription}
               </p>
             </div>
 
             <div>
-              <h3 className="font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase">
+              <h3 className="font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase">
                 Technology Stack
               </h3>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-2.5 flex flex-wrap gap-2">
                 {stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg border border-[#263548] bg-[#192536] px-3 py-1 font-mono text-xs text-[#FFB347]"
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-xs text-[#FFB347]"
                   >
                     {tech}
                   </span>
@@ -124,24 +144,30 @@ export default async function ProjectDetailPage({
             </div>
 
             <div>
-              <h3 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase">
+              <h3 className="flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-[var(--text-primary)] uppercase">
                 <Users className="h-4 w-4 text-[#FF6B2C]" /> Developers &amp; Contributors
               </h3>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
                 {contributors.length > 0 ? (
                   contributors.map((c, i) => (
-                    <div key={i} className="rounded-xl border border-[#263548] bg-[#080B12] p-3.5">
-                      <p className="text-sm font-semibold text-white">{c.name}</p>
-                      <p className="text-xs text-[#A1AFC0]">{c.role || "Developer"}</p>
+                    <div
+                      key={i}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 p-3.5"
+                    >
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">{c.name}</p>
+                      <p className="text-xs text-[var(--text-secondary)]">{c.role || "Developer"}</p>
                     </div>
                   ))
                 ) : (
-                  <div className="rounded-xl border border-[#263548] bg-[#080B12] p-3.5">
-                    <p className="text-sm font-semibold text-white">
+                  <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 p-3.5">
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">
                       {project.author.profile?.fullName || "Project Lead"}
                     </p>
-                    <p className="text-xs text-[#A1AFC0]">
-                      Developer {project.author.profile?.department ? `• ${project.author.profile.department}` : ""}
+                    <p className="text-xs text-[var(--text-secondary)]">
+                      Developer{" "}
+                      {project.author.profile?.department
+                        ? `• ${project.author.profile.department}`
+                        : ""}
                     </p>
                   </div>
                 )}
@@ -155,13 +181,13 @@ export default async function ProjectDetailPage({
                     key={i}
                     src={img}
                     alt={`${project.title} screenshot ${i + 1}`}
-                    className="rounded-xl border border-[#263548] object-cover"
+                    className="rounded-xl border border-[var(--border-subtle)] object-cover"
                   />
                 ))}
               </div>
             )}
           </div>
-        </div>
+        </SpotlightCard>
       </div>
     </PublicShell>
   );

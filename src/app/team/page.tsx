@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Github, Globe, Linkedin, Users } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PublicShell } from "@/components/PublicShell";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { Reveal, SectionHeader, SpotlightCard } from "@/components/MotionPrimitives";
 import { safeJsonParse } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -27,115 +29,156 @@ export default async function TeamPage() {
 
   return (
     <PublicShell>
-      <section className="border-b border-[#263548] bg-[#080B12] py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="font-mono text-xs font-semibold tracking-widest text-[#FF6B2C] uppercase">
-            People &amp; Wings
-          </span>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#F8FAFC] sm:text-5xl">
-            Club Leadership &amp; Teams
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-[#A1AFC0]">
-            Structured wings powering IGNITE at Government Engineering College, Jamui. All member cards are verified and managed directly by club administrators.
-          </p>
-        </div>
-      </section>
+      <PageHeroBanner
+        eyebrow="People & Wings"
+        title="Club Leadership &"
+        highlight="Teams"
+        description="Structured wings powering IGNITE at Government Engineering College, Jamui. All member cards are verified and managed directly by club administrators."
+        breadcrumbLabel="Team"
+        rightSlot={
+          <div className="flex items-center gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-4 py-3 backdrop-blur-md">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#FF6B2C]/35 bg-[#FF6B2C]/12 text-[#FF6B2C]">
+              <Users className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                {totalAssigned} Verified Profiles
+              </p>
+              <p className="font-mono text-[11px] text-[var(--text-secondary)]">
+                {teams.length} Club Wings
+              </p>
+            </div>
+          </div>
+        }
+      />
 
-      <div className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {totalAssigned === 0 && (
-          <div className="ignite-card rounded-2xl p-8 text-center">
+          <SpotlightCard className="rounded-2xl p-8 text-center">
             <Users className="mx-auto h-10 w-10 text-[#FF6B2C]" />
-            <h2 className="mt-3 font-heading text-xl font-semibold text-[#F8FAFC]">
+            <h2 className="mt-3 font-heading text-xl font-semibold text-[var(--text-primary)]">
               Team Directory Ready for Verified Profiles
             </h2>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-[#A1AFC0]">
+            <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
               To preserve authenticity, no fabricated student names or placeholder profiles are displayed. Authorized administrators can add official Faculty Coordinators, Club Leads, and Team Members from the Admin Team Manager.
             </p>
-          </div>
+          </SpotlightCard>
         )}
 
-        <div className="space-y-10">
-          {teams.map((team) => (
-            <section key={team.id} className="space-y-5">
-              <div className="flex flex-col justify-between gap-2 border-b border-[#263548] pb-3 sm:flex-row sm:items-end">
-                <div>
-                  <h2 className="font-heading text-2xl font-bold text-[#F8FAFC]">{team.name}</h2>
-                  {team.description && (
-                    <p className="text-sm text-[#A1AFC0]">{team.description}</p>
-                  )}
-                </div>
-                <span className="font-mono text-xs text-[#FFB347]">
-                  {team.members.length} {team.members.length === 1 ? "Member" : "Members"}
-                </span>
-              </div>
+        <div className="space-y-9">
+          {teams.map((team, tIdx) => (
+            <section key={team.id} className="space-y-4">
+              <Reveal>
+                <SectionHeader
+                  index={`0${tIdx + 1}`}
+                  eyebrow="Team Wing"
+                  title={team.name}
+                  description={team.description || undefined}
+                  action={
+                    <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1 font-mono text-xs text-[#FFB347]">
+                      {team.members.length} {team.members.length === 1 ? "Member" : "Members"}
+                    </span>
+                  }
+                />
+              </Reveal>
 
               {team.members.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[#263548] bg-[#0D1420]/50 p-6 text-xs text-[#A1AFC0]">
+                <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-secondary)]/55 p-5 text-xs text-[var(--text-secondary)]">
                   No profiles assigned to {team.name} yet.
                 </div>
               ) : (
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                  {team.members.map((m) => {
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {team.members.map((m, idx) => {
                     const skills = safeJsonParse<string[]>(m.skills, []);
                     return (
-                      <div key={m.id} className="ignite-card flex flex-col justify-between rounded-2xl p-6">
-                        <div>
-                          <div className="mx-auto h-24 w-24 overflow-hidden rounded-full border-2 border-[#FF6B2C]/45 bg-[#192536]">
-                            {m.photoUrl ? (
-                              <img src={m.photoUrl} alt={m.name} className="h-full w-full object-cover" />
-                            ) : (
-                              <div className="flex h-full w-full items-center justify-center font-heading text-2xl font-bold text-[#FFB347]">
-                                {m.name.slice(0, 2).toUpperCase()}
+                      <Reveal key={m.id} delay={idx * 0.03}>
+                        <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl p-5 hover:-translate-y-1">
+                          <div>
+                            <div className="mx-auto h-24 w-24 rounded-full border border-[#FF6B2C]/45 bg-gradient-to-br from-[#FF6B2C]/25 to-transparent p-1 transition group-hover:border-[#FF6B2C]">
+                              <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
+                                {m.photoUrl ? (
+                                  <img
+                                    src={m.photoUrl}
+                                    alt={m.name}
+                                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+                                  />
+                                ) : (
+                                  <div className="flex h-full w-full items-center justify-center font-heading text-2xl font-bold text-[#FFB347]">
+                                    {m.name.slice(0, 2).toUpperCase()}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                            <div className="mt-3.5 text-center">
+                              <h3 className="font-heading text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                                {m.name}
+                              </h3>
+                              <p className="mt-0.5 font-mono text-[11px] font-medium text-[#FF6B2C]">
+                                {m.designation}
+                              </p>
+                              {(m.department || m.academicYear) && (
+                                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                                  {[m.department, m.academicYear].filter(Boolean).join(" • ")}
+                                </p>
+                              )}
+                            </div>
+                            {m.bio && (
+                              <p className="mt-2.5 text-center text-xs leading-relaxed text-[var(--text-secondary)]">
+                                {m.bio}
+                              </p>
+                            )}
+                            {skills.length > 0 && (
+                              <div className="mt-3 flex flex-wrap justify-center gap-1">
+                                {skills.slice(0, 4).map((s) => (
+                                  <span
+                                    key={s}
+                                    className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]"
+                                  >
+                                    {s}
+                                  </span>
+                                ))}
                               </div>
                             )}
                           </div>
-                          <div className="mt-4 text-center">
-                            <h3 className="font-heading text-lg font-semibold text-[#F8FAFC]">
-                              {m.name}
-                            </h3>
-                            <p className="font-mono text-xs text-[#FF6B2C]">{m.designation}</p>
-                            {(m.department || m.academicYear) && (
-                              <p className="mt-1 text-xs text-[#A1AFC0]">
-                                {[m.department, m.academicYear].filter(Boolean).join(" • ")}
-                              </p>
-                            )}
-                          </div>
-                          {m.bio && (
-                            <p className="mt-3 text-center text-xs leading-relaxed text-[#A1AFC0]">
-                              {m.bio}
-                            </p>
-                          )}
-                          {skills.length > 0 && (
-                            <div className="mt-3 flex flex-wrap justify-center gap-1">
-                              {skills.slice(0, 4).map((s) => (
-                                <span
-                                  key={s}
-                                  className="rounded-md bg-[#192536] px-2 py-0.5 font-mono text-[10px] text-[#A1AFC0]"
+                          {(m.githubUrl || m.linkedinUrl || m.portfolioUrl) && (
+                            <div className="mt-4 flex justify-center gap-3 border-t border-[var(--border-subtle)] pt-3">
+                              {m.githubUrl && (
+                                <a
+                                  href={m.githubUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`${m.name} GitHub`}
+                                  className="text-[var(--text-secondary)] transition hover:text-[#FF6B2C]"
                                 >
-                                  {s}
-                                </span>
-                              ))}
+                                  <Github className="h-4 w-4" />
+                                </a>
+                              )}
+                              {m.linkedinUrl && (
+                                <a
+                                  href={m.linkedinUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`${m.name} LinkedIn`}
+                                  className="text-[var(--text-secondary)] transition hover:text-[#FF6B2C]"
+                                >
+                                  <Linkedin className="h-4 w-4" />
+                                </a>
+                              )}
+                              {m.portfolioUrl && (
+                                <a
+                                  href={m.portfolioUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`${m.name} Portfolio`}
+                                  className="text-[#FFB347] transition hover:text-[#FF6B2C]"
+                                >
+                                  <Globe className="h-4 w-4" />
+                                </a>
+                              )}
                             </div>
                           )}
-                        </div>
-                        <div className="mt-5 flex justify-center gap-3 border-t border-[#263548] pt-4">
-                          {m.githubUrl && (
-                            <a href={m.githubUrl} target="_blank" rel="noreferrer" className="text-[#A1AFC0] hover:text-white">
-                              <Github className="h-4 w-4" />
-                            </a>
-                          )}
-                          {m.linkedinUrl && (
-                            <a href={m.linkedinUrl} target="_blank" rel="noreferrer" className="text-[#A1AFC0] hover:text-white">
-                              <Linkedin className="h-4 w-4" />
-                            </a>
-                          )}
-                          {m.portfolioUrl && (
-                            <a href={m.portfolioUrl} target="_blank" rel="noreferrer" className="text-[#FFB347] hover:text-[#FF6B2C]">
-                              <Globe className="h-4 w-4" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
+                        </SpotlightCard>
+                      </Reveal>
                     );
                   })}
                 </div>

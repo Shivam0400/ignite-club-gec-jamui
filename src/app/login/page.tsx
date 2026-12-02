@@ -3,8 +3,9 @@
 import React, { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Eye, EyeOff, Loader2, Lock, Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { Eye, EyeOff, Loader2, Lock, Mail, CheckCircle2, AlertCircle, ArrowLeft } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useToast } from "@/components/Providers";
 import { isAdminPortalRole } from "@/lib/rbac";
 
@@ -84,20 +85,39 @@ function LoginFormInner() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#080B12] px-4 py-12">
-      <div className="tech-grid-bg pointer-events-none fixed inset-0 opacity-30" />
-      <div className="relative w-full max-w-md">
-        <div className="mb-8 text-center">
-          <Link href="/" className="inline-flex flex-col items-center gap-3">
-            <BrandLogo size={68} priority className="orange-glow-ring" />
+    <div className="relative flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-4 py-10">
+      <div className="tech-grid-bg pointer-events-none fixed inset-0 opacity-35" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-1/2 h-80 w-96 -translate-x-1/2 rounded-full bg-[#FF6B2C]/14 blur-[120px]"
+      />
+
+      <div className="fixed top-4 right-4 left-4 z-20 mx-auto flex max-w-5xl items-center justify-between">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]/90 px-3 py-1.5 font-mono text-xs text-[var(--text-secondary)] backdrop-blur-md transition hover:border-[#FF6B2C]/50 hover:text-[var(--text-primary)]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" /> Back Home
+        </Link>
+        <ThemeToggle />
+      </div>
+
+      <div className="relative w-full max-w-md pt-8">
+        <div className="mb-6 text-center">
+          <Link href="/" className="inline-flex flex-col items-center gap-2.5">
+            <div className="orange-glow-ring rounded-full p-0.5">
+              <BrandLogo size={64} priority className="border-2 border-[#FF6B2C]/70" />
+            </div>
             <div>
-              <h1 className="font-heading text-2xl font-bold text-[#F8FAFC]">Sign in to IGNITE</h1>
+              <h1 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
+                Sign in to IGNITE
+              </h1>
               <p className="font-mono text-xs text-[#FFB347]">Ignite ideas. Build the future.</p>
             </div>
           </Link>
         </div>
 
-        <form onSubmit={handleSubmit} className="ignite-card space-y-5 rounded-2xl p-7">
+        <form onSubmit={handleSubmit} className="ignite-card space-y-4 rounded-2xl p-6 sm:p-7">
           {verifyMessage && (
             <div className="flex items-center gap-2 rounded-xl border border-[#22C55E]/40 bg-[#22C55E]/10 p-3 text-xs text-[#22C55E]">
               <CheckCircle2 className="h-4 w-4 shrink-0" />
@@ -113,54 +133,56 @@ function LoginFormInner() {
           )}
 
           <div>
-            <label className="text-xs font-medium text-[#A1AFC0]">Email Address</label>
+            <label className="text-xs font-medium text-[var(--text-secondary)]">
+              Email Address
+            </label>
             <div className="relative mt-1.5">
-              <Mail className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A1AFC0]" />
+              <Mail className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gecjamui.ac.in"
-                className="w-full rounded-xl border border-[#263548] bg-[#080B12] py-2.5 pr-4 pl-10 text-sm text-white focus:border-[#FF6B2C] focus:outline-none"
+                className="ignite-input py-2.5 pr-4 pl-10 text-sm"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between">
-              <label className="text-xs font-medium text-[#A1AFC0]">Password</label>
+              <label className="text-xs font-medium text-[var(--text-secondary)]">Password</label>
               <Link href="/forgot-password" className="text-xs text-[#FFB347] hover:text-[#FF6B2C]">
                 Forgot password?
               </Link>
             </div>
             <div className="relative mt-1.5">
-              <Lock className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A1AFC0]" />
+              <Lock className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
               <input
                 type={showPassword ? "text" : "password"}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-[#263548] bg-[#080B12] py-2.5 pr-11 pl-10 text-sm text-white focus:border-[#FF6B2C] focus:outline-none"
+                className="ignite-input py-2.5 pr-11 pl-10 text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#A1AFC0] hover:text-white"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[#FF6B2C]"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-[#A1AFC0]">
+          <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
             <input
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="h-4 w-4 rounded border-[#263548] bg-[#080B12] accent-[#FF6B2C]"
+              className="h-4 w-4 rounded border-[var(--border-subtle)] bg-[var(--bg-primary)] accent-[#FF6B2C]"
             />
             Keep me signed in for 30 days
           </label>
@@ -168,13 +190,13 @@ function LoginFormInner() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B2C] py-3 text-sm font-semibold text-white transition hover:bg-[#ff7d45] disabled:opacity-60"
+            className="btn-ignite-primary w-full py-3 text-sm disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             Sign In
           </button>
 
-          <p className="text-center text-xs text-[#A1AFC0]">
+          <p className="text-center text-xs text-[var(--text-secondary)]">
             New to IGNITE?{" "}
             <Link href="/register" className="font-semibold text-[#FFB347] hover:text-[#FF6B2C]">
               Create Member Account
@@ -188,7 +210,7 @@ function LoginFormInner() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#080B12]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-primary)]" />}>
       <LoginFormInner />
     </Suspense>
   );

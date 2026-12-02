@@ -2,7 +2,9 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { BookOpen, Clock, Search, ArrowRight } from "lucide-react";
+import { BookOpen, Clock, Search, ArrowRight, Layers } from "lucide-react";
+import { SpotlightCard } from "@/components/MotionPrimitives";
+import { cn } from "@/lib/utils";
 
 interface ResourceItem {
   id: string;
@@ -14,6 +16,23 @@ interface ResourceItem {
   authorName: string;
   estimatedTime: string | null;
   category: { id: string; name: string; slug: string };
+}
+
+function DifficultyBars({ level }: { level: string }) {
+  const filled = level === "ADVANCED" ? 3 : level === "INTERMEDIATE" ? 2 : 1;
+  return (
+    <span className="inline-flex items-center gap-0.5" title={`Difficulty: ${level}`}>
+      {[1, 2, 3].map((step) => (
+        <span
+          key={step}
+          className={cn(
+            "h-2 w-1 rounded-xs",
+            step <= filled ? "bg-[#FF6B2C]" : "bg-[var(--border-subtle)]"
+          )}
+        />
+      ))}
+    </span>
+  );
 }
 
 export function LearningExplorer({
@@ -43,23 +62,23 @@ export function LearningExplorer({
   }, [resources, search, category, difficulty, type]);
 
   return (
-    <div className="space-y-8">
-      <div className="ignite-card grid gap-4 rounded-2xl p-4 md:grid-cols-4">
+    <div className="space-y-6">
+      <div className="ignite-card grid gap-3 rounded-2xl p-3.5 md:grid-cols-4">
         <div className="relative">
-          <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#A1AFC0]" />
+          <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--text-secondary)]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search roadmaps, topics..."
-            className="w-full rounded-xl border border-[#263548] bg-[#080B12] py-2.5 pr-3 pl-10 text-sm text-[#F8FAFC] focus:border-[#FF6B2C] focus:outline-none"
+            className="ignite-input py-2.5 pr-3 pl-10 text-sm"
           />
         </div>
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
           aria-label="Filter by topic"
-          className="rounded-xl border border-[#263548] bg-[#080B12] px-3 py-2.5 text-sm text-[#F8FAFC]"
+          className="ignite-input px-3 py-2.5 text-sm"
         >
           <option value="ALL">All 16 Topics</option>
           {categories.map((c) => (
@@ -72,7 +91,7 @@ export function LearningExplorer({
           value={difficulty}
           onChange={(e) => setDifficulty(e.target.value)}
           aria-label="Filter by difficulty"
-          className="rounded-xl border border-[#263548] bg-[#080B12] px-3 py-2.5 text-sm text-[#F8FAFC]"
+          className="ignite-input px-3 py-2.5 text-sm"
         >
           <option value="ALL">All Levels</option>
           <option value="BEGINNER">Beginner</option>
@@ -83,7 +102,7 @@ export function LearningExplorer({
           value={type}
           onChange={(e) => setType(e.target.value)}
           aria-label="Filter by resource type"
-          className="rounded-xl border border-[#263548] bg-[#080B12] px-3 py-2.5 text-sm text-[#F8FAFC]"
+          className="ignite-input px-3 py-2.5 text-sm"
         >
           <option value="ALL">All Formats</option>
           <option value="ROADMAP">Roadmap</option>
@@ -96,43 +115,45 @@ export function LearningExplorer({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="ignite-card rounded-2xl p-12 text-center">
+        <SpotlightCard className="rounded-2xl p-10 text-center">
           <BookOpen className="mx-auto h-10 w-10 text-[#FF6B2C]" />
-          <p className="mt-3 font-heading text-lg font-semibold text-[#F8FAFC]">
+          <p className="mt-3 font-heading text-lg font-semibold text-[var(--text-primary)]">
             No learning resources match these filters
           </p>
-        </div>
+        </SpotlightCard>
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((res) => (
-            <Link
-              key={res.id}
-              href={`/learning-hub/${res.slug}`}
-              className="ignite-card flex flex-col justify-between rounded-2xl p-6 transition hover:-translate-y-1"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-[#FF6B2C]/15 px-2.5 py-1 font-mono text-[11px] text-[#FF6B2C]">
-                    {res.category.name}
+            <Link key={res.id} href={`/learning-hub/${res.slug}`} className="block h-full">
+              <SpotlightCard className="group flex h-full flex-col justify-between rounded-2xl p-5 hover:-translate-y-1">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[#FF6B2C]/30 bg-[#FF6B2C]/12 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#FF6B2C]">
+                      <Layers className="h-3 w-3" />
+                      {res.category.name}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-2 py-0.5 font-mono text-[10px] text-[#FFB347]">
+                      <DifficultyBars level={res.difficulty} />
+                      {res.difficulty}
+                    </span>
+                  </div>
+                  <h2 className="mt-3.5 font-heading text-base font-bold text-[var(--text-primary)] transition group-hover:text-[#FF6B2C] sm:text-lg">
+                    {res.title}
+                  </h2>
+                  <p className="mt-1.5 line-clamp-3 text-sm text-[var(--text-secondary)]">
+                    {res.description}
+                  </p>
+                </div>
+                <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3.5 text-xs text-[var(--text-secondary)]">
+                  <span className="inline-flex items-center gap-1.5 font-mono">
+                    <Clock className="h-3.5 w-3.5 text-[#FFB347]" />
+                    {res.estimatedTime || "Self-paced"}
                   </span>
-                  <span className="rounded-md border border-[#263548] bg-[#080B12] px-2 py-0.5 font-mono text-[10px] text-[#FFB347]">
-                    {res.difficulty}
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#FF6B2C] transition group-hover:translate-x-0.5">
+                    Open <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
-                <h2 className="mt-4 font-heading text-lg font-semibold text-[#F8FAFC]">
-                  {res.title}
-                </h2>
-                <p className="mt-2 line-clamp-3 text-sm text-[#A1AFC0]">{res.description}</p>
-              </div>
-              <div className="mt-6 flex items-center justify-between border-t border-[#263548] pt-4 text-xs text-[#A1AFC0]">
-                <span className="inline-flex items-center gap-1.5 font-mono">
-                  <Clock className="h-3.5 w-3.5 text-[#FFB347]" />
-                  {res.estimatedTime || "Self-paced"}
-                </span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#FF6B2C]">
-                  Open <ArrowRight className="h-3.5 w-3.5" />
-                </span>
-              </div>
+              </SpotlightCard>
             </Link>
           ))}
         </div>

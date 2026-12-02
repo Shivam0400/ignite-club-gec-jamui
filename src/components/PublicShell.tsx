@@ -27,7 +27,7 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
   const [settings, user] = await Promise.all([getSiteSettings(), getCurrentUser()]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#080B12]">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar
         logoUrl={settings.logoUrl}
         clubName={settings.clubName}

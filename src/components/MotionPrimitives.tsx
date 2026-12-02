@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { Terminal } from "lucide-react";
 import { useTheme } from "@/components/Providers";
 import { cn } from "@/lib/utils";
@@ -10,21 +17,77 @@ export function Reveal({
   children,
   className = "",
   delay = 0,
+  y = 18,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  y?: number;
 }) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.04 }}
+      transition={{ duration: 0.4, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+}
+
+export function SectionHeader({
+  index,
+  eyebrow,
+  title,
+  highlight,
+  description,
+  action,
+  className,
+}: {
+  index?: string;
+  eyebrow: string;
+  title: string;
+  highlight?: string;
+  description?: string;
+  action?: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex flex-col justify-between gap-4 border-b border-[var(--border-subtle)]/80 pb-5 sm:flex-row sm:items-end",
+        className
+      )}
+    >
+      <div className="max-w-2xl">
+        <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#FF6B2C] uppercase">
+          {index && (
+            <span className="rounded border border-[#FF6B2C]/35 bg-[#FF6B2C]/10 px-1.5 py-0.5 text-[10px] text-[#FF6B2C]">
+              {index}
+            </span>
+          )}
+          <span>{eyebrow}</span>
+        </div>
+        <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
+          {title}
+          {highlight && <span className="text-gradient-ignite"> {highlight}</span>}
+        </h2>
+        {description && (
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            {description}
+          </p>
+        )}
+      </div>
+      {action && <div className="shrink-0">{action}</div>}
+    </div>
   );
 }
 
@@ -36,10 +99,15 @@ export function AnimatedCounter({
   suffix?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState(0);
+  const inView = useInView(ref, { once: true, margin: "-30px" });
+  const prefersReduced = useReducedMotion();
+  const [display, setDisplay] = useState(prefersReduced ? value : 0);
 
   useEffect(() => {
+    if (prefersReduced) {
+      setDisplay(value);
+      return;
+    }
     if (!inView) return;
     const start = 0;
     const duration = 900;
@@ -57,7 +125,7 @@ export function AnimatedCounter({
 
     const frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [inView, value]);
+  }, [inView, value, prefersReduced]);
 
   return (
     <span ref={ref} className="tabular-nums">
@@ -152,13 +220,13 @@ export function TechCircuitCanvas() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(42, Math.max(18, Math.floor((width * height) / 28000)));
+      const count = Math.min(44, Math.max(18, Math.floor((width * height) / 26000)));
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: i % 5 === 0 ? 2.4 : 1.6,
+        vx: (Math.random() - 0.5) * 0.34,
+        vy: (Math.random() - 0.5) * 0.34,
+        r: i % 5 === 0 ? 2.4 : 1.5,
         accent: i % 4 === 0,
       }));
     };
@@ -181,7 +249,7 @@ export function TechCircuitCanvas() {
 
     const isDark = theme === "dark";
     const lineRgb = isDark ? "148, 163, 184" : "71, 85, 105";
-    const nodeBase = isDark ? "rgba(161, 175, 192, 0.45)" : "rgba(71, 85, 105, 0.45)";
+    const nodeBase = isDark ? "rgba(161, 175, 192, 0.48)" : "rgba(71, 85, 105, 0.45)";
 
     const tick = () => {
       ctx.clearRect(0, 0, width, height);
@@ -193,14 +261,13 @@ export function TechCircuitCanvas() {
         if (a.x < 0 || a.x > width) a.vx *= -1;
         if (a.y < 0 || a.y > height) a.vy *= -1;
 
-        // Draw links between nearby nodes
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
           if (dist < 145) {
-            const alpha = (1 - dist / 145) * (isDark ? 0.16 : 0.14);
+            const alpha = (1 - dist / 145) * (isDark ? 0.18 : 0.14);
             ctx.strokeStyle =
               a.accent || b.accent
                 ? `rgba(255, 107, 44, ${alpha * 1.45})`
@@ -213,10 +280,9 @@ export function TechCircuitCanvas() {
           }
         }
 
-        // Subtle interactive mouse connection
         const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
         if (md < 170) {
-          const alpha = (1 - md / 170) * 0.35;
+          const alpha = (1 - md / 170) * 0.36;
           ctx.strokeStyle = `rgba(255, 107, 44, ${alpha})`;
           ctx.lineWidth = 1.1;
           ctx.beginPath();
@@ -225,7 +291,7 @@ export function TechCircuitCanvas() {
           ctx.stroke();
         }
 
-        ctx.fillStyle = a.accent ? "rgba(255, 107, 44, 0.72)" : nodeBase;
+        ctx.fillStyle = a.accent ? "rgba(255, 107, 44, 0.78)" : nodeBase;
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
         ctx.fill();
@@ -250,7 +316,7 @@ export function TechCircuitCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-80"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-85"
     />
   );
 }
@@ -285,23 +351,23 @@ const TERMINAL_TABS = {
   },
 } as const;
 
-export function HeroTerminal() {
+export function HeroTerminal({ className }: { className?: string }) {
   const [tab, setTab] = useState<keyof typeof TERMINAL_TABS>("status");
   const current = TERMINAL_TABS[tab];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, delay: 0.65 }}
-      className="mx-auto mt-12 w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0B101B] text-left shadow-2xl shadow-black/40"
+    <div
+      className={cn(
+        "overflow-hidden rounded-xl border border-[#263548] bg-[#0B101B] text-left shadow-xl shadow-black/50",
+        className
+      )}
     >
       {/* Window Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] bg-[#0F172A] px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]/80" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]/80" />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] bg-[#0F172A] px-3.5 py-2">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]/85" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]/85" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]/85" />
           <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#94A3B8]">
             <Terminal className="h-3 w-3 text-[#FF6B2C]" /> ignite-cli
           </span>
@@ -313,7 +379,7 @@ export function HeroTerminal() {
               type="button"
               onClick={() => setTab(t)}
               className={cn(
-                "rounded-md px-2.5 py-1 font-mono text-[10px] uppercase transition",
+                "rounded-md px-2 py-0.5 font-mono text-[10px] uppercase transition",
                 tab === t
                   ? "bg-[#FF6B2C] text-white"
                   : "text-[#94A3B8] hover:bg-[#1E293B] hover:text-white"
@@ -325,32 +391,32 @@ export function HeroTerminal() {
         </div>
       </div>
 
-      {/* Terminal Body (intentionally dark console surface in both light & dark modes) */}
-      <div className="terminal-surface p-4 font-mono text-xs sm:p-5">
+      {/* Terminal Body */}
+      <div className="terminal-surface p-3.5 font-mono text-[11.5px] sm:p-4">
         <p className="flex items-center gap-2 text-[#94A3B8]">
           <span className="text-[#22C55E]">➜</span>
-          <span className="text-[#F8FAFC]">{current.cmd}</span>
-          <span className="inline-block h-3.5 w-1.5 animate-pulse bg-[#FF6B2C]" />
+          <span className="truncate text-[#F8FAFC]">{current.cmd}</span>
+          <span className="inline-block h-3.5 w-1.5 shrink-0 animate-pulse bg-[#FF6B2C]" />
         </p>
 
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.2 }}
-            className="mt-3 space-y-1.5"
+            exit={{ opacity: 0, y: -5 }}
+            transition={{ duration: 0.18 }}
+            className="mt-2.5 space-y-1.5"
           >
             {current.lines.map((line, i) => (
               <motion.div
                 key={line.key}
-                initial={{ opacity: 0, x: -6 }}
+                initial={{ opacity: 0, x: -5 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.22, delay: i * 0.05 }}
-                className="flex flex-col gap-0.5 sm:flex-row sm:gap-3"
+                transition={{ duration: 0.2, delay: i * 0.04 }}
+                className="flex flex-col gap-0.5 sm:flex-row sm:gap-2.5"
               >
-                <span className="w-28 shrink-0 text-[#64748B]">{line.key}:</span>
+                <span className="w-24 shrink-0 text-[#64748B]">{line.key}:</span>
                 <span className={line.accent ? "text-[#FFB347]" : "text-[#E2E8F0]"}>
                   {line.val}
                 </span>
@@ -359,6 +425,6 @@ export function HeroTerminal() {
           </motion.div>
         </AnimatePresence>
       </div>
-    </motion.div>
+    </div>
   );
 }

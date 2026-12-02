@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { useToast } from "@/components/Providers";
 
 function ResetFormInner() {
@@ -44,54 +45,67 @@ function ResetFormInner() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#080B12] px-4 py-12">
-      <div className="w-full max-w-md space-y-6">
+    <div className="relative flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-4 py-10">
+      <div className="tech-grid-bg pointer-events-none fixed inset-0 opacity-35" />
+      <div className="fixed top-4 right-4 z-20">
+        <ThemeToggle />
+      </div>
+
+      <div className="relative w-full max-w-md space-y-6">
         <div className="text-center">
           <Link href="/" className="inline-flex flex-col items-center gap-3">
-            <BrandLogo size={60} priority />
-            <h1 className="font-heading text-2xl font-bold text-[#F8FAFC]">Choose New Password</h1>
+            <div className="orange-glow-ring rounded-full p-0.5">
+              <BrandLogo size={60} priority className="border-2 border-[#FF6B2C]/70" />
+            </div>
+            <h1 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
+              Choose New Password
+            </h1>
           </Link>
         </div>
 
-        <form onSubmit={handleSubmit} className="ignite-card space-y-4 rounded-2xl p-7">
+        <form onSubmit={handleSubmit} className="ignite-card space-y-4 rounded-2xl p-6 sm:p-7">
           {error && (
             <p className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3 text-xs text-[#EF4444]">
               {error}
             </p>
           )}
           <div>
-            <label className="text-xs text-[#A1AFC0]">New Password</label>
+            <label className="text-xs font-medium text-[var(--text-secondary)]">
+              New Password
+            </label>
             <div className="relative mt-1.5">
               <input
                 required
                 type={showPwd ? "text" : "password"}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="w-full rounded-xl border border-[#263548] bg-[#080B12] py-2.5 pr-10 pl-3.5 text-sm text-white"
+                className="ignite-input py-2.5 pr-10 pl-3.5 text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPwd((v) => !v)}
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#A1AFC0]"
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--text-secondary)] hover:text-[#FF6B2C]"
               >
                 {showPwd ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
           <div>
-            <label className="text-xs text-[#A1AFC0]">Confirm New Password</label>
+            <label className="text-xs font-medium text-[var(--text-secondary)]">
+              Confirm New Password
+            </label>
             <input
               required
               type={showPwd ? "text" : "password"}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-[#263548] bg-[#080B12] px-3.5 py-2.5 text-sm text-white"
+              className="ignite-input mt-1.5 px-3.5 py-2.5 text-sm"
             />
           </div>
           <button
             type="submit"
             disabled={loading || !token}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B2C] py-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="btn-ignite-primary w-full py-3 text-sm disabled:opacity-60"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             Update Password
@@ -104,7 +118,7 @@ function ResetFormInner() {
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#080B12]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[var(--bg-primary)]" />}>
       <ResetFormInner />
     </Suspense>
   );
