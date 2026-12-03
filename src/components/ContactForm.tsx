@@ -14,6 +14,7 @@ export function ContactForm() {
   const [website, setWebsite] = useState(""); // Honeypot
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [autoReplySent, setAutoReplySent] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,6 +31,7 @@ export function ContactForm() {
         return;
       }
       setSent(true);
+      setAutoReplySent(Boolean(data.autoReplySent));
       setFullName("");
       setEmail("");
       setSubject("");
@@ -50,7 +52,9 @@ export function ContactForm() {
           Message Received
         </h3>
         <p className="mt-2 text-sm text-[var(--text-secondary)]">
-          Your message has been saved and will be reviewed by the IGNITE team.
+          {autoReplySent
+            ? "Thank you for filling out the form! We have sent a confirmation email to your inbox and forwarded your inquiry to IGNITE Club."
+            : "Your message has been saved and will be reviewed by the IGNITE team."}
         </p>
         <button
           type="button"

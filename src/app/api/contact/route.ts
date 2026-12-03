@@ -2,6 +2,13 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit, getRequestClientInfo, verifyCsrfOrigin } from "@/lib/auth";
 import { contactMessageSchema } from "@/lib/validation";
+import { sendEmailNotification } from "@/lib/notifications";
+import { getCachedSiteSettings } from "@/lib/public-cache";
+import { getSiteUrl } from "@/lib/seo";
+import {
+  buildContactAdminEmailHtml,
+  buildContactAutoReplyHtml,
+} from "@/lib/email-templates";
 
 export async function POST(req: Request) {
   try {
@@ -39,10 +46,56 @@ export async function POST(req: Request) {
       },
     });
 
+    const settings = await getCachedSiteSettings();
+    const clubEmail =
+      process.env.CONTACT_TO_EMAIL ||
+      (settings.contactEmail && settings.contactEmail !== "contact@ignite-gecjamui.org"
+        ? settings.contactEmail
+        : "igniteclubgecjamui@gmail.com");
+    const siteUrl = getSiteUrl();
+    const submittedAt =
+      new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        dateStyle: "medium",
+        timeStyle: "short",
+      }) + " IST";
+
+    const [adminEmailResult, autoReplyResult] = await Promise.all([
+      sendEmailNotification({
+        to: clubEmail,
+        replyTo: email,
+        subject: `[IGNITE Contact] ${subject} — ${fullName}`,
+        html: buildContactAdminEmailHtml({
+          siteUrl,
+          fullName,
+          email,
+          subject,
+          message,
+          submittedAt,
+        }),
+      }),
+      sendEmailNotification({
+        to: email,
+        replyTo: clubEmail,
+        subject: "Thank you for contacting IGNITE Club GEC Jamui",
+        html: buildContactAutoReplyHtml({
+          siteUrl,
+          fullName,
+          subject,
+          message,
+          clubEmail,
+        }),
+      }),
+    ]);
+
     return NextResponse.json(
       {
-        message: "Thank you. Your message has been received by the IGNITE team.",
+        message: autoReplyResult.sent
+          ? "Thank you! Your message has been sent and a confirmation email is on its way."
+          : "Thank you. Your message has been received by the IGNITE team.",
         id: saved.id,
+        adminEmailSent: adminEmailResult.sent,
+        autoReplySent: autoReplyResult.sent,
       },
       { status: 201 }
     );

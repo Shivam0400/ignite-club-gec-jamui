@@ -55,12 +55,13 @@ export async function notifyActiveMembers(input: {
 }
 
 export async function sendEmailNotification(input: {
-  to: string;
+  to: string | string[];
   subject: string;
   html: string;
+  replyTo?: string;
 }): Promise<{ sent: boolean; provider: string; reason?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.EMAIL_FROM || "IGNITE Club <noreply@ignite-gecjamui.org>";
+  const from = process.env.EMAIL_FROM || "IGNITE Club GEC Jamui <onboarding@resend.dev>";
 
   if (!apiKey) {
     return {
@@ -79,13 +80,16 @@ export async function sendEmailNotification(input: {
       },
       body: JSON.stringify({
         from,
-        to: [input.to],
+        to: Array.isArray(input.to) ? input.to : [input.to],
+        ...(input.replyTo ? { reply_to: input.replyTo } : {}),
         subject: input.subject,
         html: input.html,
       }),
     });
 
     if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      console.error(`Resend HTTP ${res.status}:`, errText.slice(0, 300));
       return {
         sent: false,
         provider: "resend",
@@ -94,7 +98,8 @@ export async function sendEmailNotification(input: {
     }
 
     return { sent: true, provider: "resend" };
-  } catch {
+  } catch (err) {
+    console.error("Resend network error:", err);
     return { sent: false, provider: "resend", reason: "PROVIDER_NETWORK_ERROR" };
   }
 }
