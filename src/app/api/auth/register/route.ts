@@ -121,24 +121,32 @@ export async function POST(req: Request) {
     const siteUrl = getSiteUrl();
     const clubEmail = resolveClubEmail(settings?.contactEmail);
     const verifyLink = `${siteUrl}/login?verifyToken=${encodeURIComponent(verifyToken)}`;
+    const welcomeHtml = buildMemberWelcomeEmailHtml({
+      siteUrl,
+      fullName: data.fullName,
+      email: user.email,
+      department: data.department,
+      academicYear: data.academicYear,
+      rollNumber: data.rollNumber,
+      requireApproval,
+      verifyLink,
+      clubEmail,
+    });
 
-    const [emailResult] = await Promise.all([
-      sendEmailNotification({
-        to: user.email,
-        replyTo: clubEmail,
-        subject: "Thank you for joining IGNITE Technical & Innovation Club — GEC Jamui",
-        html: buildMemberWelcomeEmailHtml({
-          siteUrl,
-          fullName: data.fullName,
-          email: user.email,
-          department: data.department,
-          academicYear: data.academicYear,
-          rollNumber: data.rollNumber,
-          requireApproval,
-          verifyLink,
-          clubEmail,
-        }),
-      }),
+    const memberRecipients = [
+      user.email,
+      ...(data.personalEmail && data.personalEmail !== user.email ? [data.personalEmail] : []),
+    ];
+
+    const emailResponses = await Promise.all([
+      ...memberRecipients.map((recipient) =>
+        sendEmailNotification({
+          to: recipient,
+          replyTo: clubEmail,
+          subject: "Thank you for joining IGNITE Technical & Innovation Club — GEC Jamui",
+          html: welcomeHtml,
+        })
+      ),
       sendEmailNotification({
         to: clubEmail,
         replyTo: user.email,
@@ -154,6 +162,10 @@ export async function POST(req: Request) {
         }),
       }),
     ]);
+
+    const memberEmailResults = emailResponses.slice(0, memberRecipients.length);
+    const emailResult =
+      memberEmailResults.find((r) => r.sent) || memberEmailResults[0];
 
     await createNotification({
       userId: user.id,
