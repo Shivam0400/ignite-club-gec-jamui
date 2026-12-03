@@ -8,6 +8,7 @@ import { getSiteUrl } from "@/lib/seo";
 import {
   buildContactAdminEmailHtml,
   buildContactAutoReplyHtml,
+  resolveClubEmail,
 } from "@/lib/email-templates";
 
 export async function POST(req: Request) {
@@ -47,11 +48,7 @@ export async function POST(req: Request) {
     });
 
     const settings = await getCachedSiteSettings();
-    const clubEmail =
-      process.env.CONTACT_TO_EMAIL ||
-      (settings.contactEmail && settings.contactEmail !== "contact@ignite-gecjamui.org"
-        ? settings.contactEmail
-        : "igniteclubgecjamui@gmail.com");
+    const clubEmail = resolveClubEmail(settings.contactEmail);
     const siteUrl = getSiteUrl();
     const submittedAt =
       new Date().toLocaleString("en-IN", {

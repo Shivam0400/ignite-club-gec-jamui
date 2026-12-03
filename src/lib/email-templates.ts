@@ -1,3 +1,11 @@
+export function resolveClubEmail(configuredEmail?: string | null): string {
+  if (process.env.CONTACT_TO_EMAIL) return process.env.CONTACT_TO_EMAIL;
+  if (configuredEmail && configuredEmail !== "contact@ignite-gecjamui.org") {
+    return configuredEmail;
+  }
+  return "igniteclubgecjamui@gmail.com";
+}
+
 function escapeHtml(raw: string): string {
   return raw
     .replace(/&/g, "&amp;")
@@ -208,5 +216,133 @@ export function buildContactAutoReplyHtml(input: {
     ctaLabel: "Explore IGNITE Website",
     ctaUrl: input.siteUrl,
     footerNote: `Government Engineering College, Jamui, Bihar • Need urgent assistance? Reply directly to ${input.clubEmail}.`,
+  });
+}
+
+export function buildMemberWelcomeEmailHtml(input: {
+  siteUrl: string;
+  fullName: string;
+  email: string;
+  department: string;
+  academicYear: string;
+  rollNumber: string;
+  requireApproval: boolean;
+  verifyLink: string;
+  clubEmail: string;
+}): string {
+  const safeName = escapeHtml(input.fullName);
+  const safeEmail = escapeHtml(input.email);
+  const safeDept = escapeHtml(input.department);
+  const safeYear = escapeHtml(input.academicYear);
+  const safeRoll = escapeHtml(input.rollNumber);
+
+  const statusNote = input.requireApproval
+    ? "Your membership application is currently pending administrator review. Once approved, you will unlock full access to member resources, events, and projects."
+    : "Your IGNITE member account is active! Click below to verify your email address and dive straight into your member portal.";
+
+  const bodyHtml = `
+    <p style="margin:0 0 14px 0;color:#F8FAFC;">
+      Hi <strong style="color:#22D3EE;">${safeName}</strong>,
+    </p>
+    <p style="margin:0 0 16px 0;color:#CBD5E1;">
+      Thank you for creating your member account with <strong style="color:#F8FAFC;">IGNITE Technical &amp; Innovation Club</strong> at Government Engineering College, Jamui! We are excited to welcome you to our builder and innovator community.
+    </p>
+    <p style="margin:0 0 18px 0;color:#CBD5E1;">
+      ${statusNote}
+    </p>
+
+    <div style="background-color:#070C1D;border:1px solid #1E2E5C;border-radius:12px;padding:16px 18px;margin-bottom:18px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#22D3EE;text-transform:uppercase;margin-bottom:10px;">
+        Your Member Profile Summary
+      </div>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size:13px;">
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;width:120px;font-weight:600;">Member Name</td>
+          <td style="padding:4px 0;color:#F8FAFC;font-weight:700;">${safeName}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;font-weight:600;">Registered Email</td>
+          <td style="padding:4px 0;color:#22D3EE;font-weight:600;">${safeEmail}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;font-weight:600;">Roll Number</td>
+          <td style="padding:4px 0;color:#F8FAFC;">${safeRoll}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;font-weight:600;">Department</td>
+          <td style="padding:4px 0;color:#CBD5E1;">${safeDept} (${safeYear})</td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="background-color:#070C1D;border-left:3px solid #A855F7;border-radius:8px;padding:14px 16px;">
+      <div style="font-size:11px;font-weight:700;letter-spacing:1px;color:#A855F7;text-transform:uppercase;margin-bottom:8px;">
+        What You Can Do Next
+      </div>
+      <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.75;color:#CBD5E1;">
+        <li>Register for upcoming hackathons, workshops &amp; coding sprints</li>
+        <li>Submit your engineering builds to the IGNITE Project Showcase</li>
+        <li>Follow curated tech roadmaps in the Learning Hub &amp; earn leaderboard points</li>
+      </ul>
+    </div>
+  `;
+
+  return wrapIgniteEmailLayout({
+    siteUrl: input.siteUrl,
+    badgeText: "Welcome to IGNITE Club",
+    heading: "Thank You for Creating Your IGNITE Account!",
+    subtitle: "Your journey with IGNITE Technical & Innovation Club — GEC Jamui begins now.",
+    bodyHtml,
+    ctaLabel: "Verify Email & Sign In",
+    ctaUrl: input.verifyLink,
+    footerNote: `Need help getting started? Reply to this email or write to ${input.clubEmail}.`,
+  });
+}
+
+export function buildNewMemberAdminNoticeHtml(input: {
+  siteUrl: string;
+  fullName: string;
+  email: string;
+  department: string;
+  academicYear: string;
+  rollNumber: string;
+  status: string;
+}): string {
+  const bodyHtml = `
+    <div style="background-color:#070C1D;border:1px solid #1E2E5C;border-radius:12px;padding:16px 18px;">
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size:13px;">
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;width:120px;font-weight:600;">Full Name</td>
+          <td style="padding:4px 0;color:#F8FAFC;font-weight:700;">${escapeHtml(input.fullName)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;font-weight:600;">Email</td>
+          <td style="padding:4px 0;color:#22D3EE;font-weight:600;">${escapeHtml(input.email)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;font-weight:600;">Roll Number</td>
+          <td style="padding:4px 0;color:#F8FAFC;">${escapeHtml(input.rollNumber)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;font-weight:600;">Branch &amp; Year</td>
+          <td style="padding:4px 0;color:#CBD5E1;">${escapeHtml(input.department)} — ${escapeHtml(input.academicYear)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0;color:#7384AB;font-weight:600;">Account Status</td>
+          <td style="padding:4px 0;color:#A855F7;font-weight:700;">${escapeHtml(input.status)}</td>
+        </tr>
+      </table>
+    </div>
+  `;
+
+  return wrapIgniteEmailLayout({
+    siteUrl: input.siteUrl,
+    badgeText: "New Member Registration",
+    heading: `${input.fullName} Joined IGNITE`,
+    subtitle: "A new student member account was registered on the IGNITE Club platform.",
+    bodyHtml,
+    ctaLabel: "Review Members in Admin",
+    ctaUrl: `${input.siteUrl}/admin/members`,
+    footerNote: "Automated membership notification from IGNITE Technical & Innovation Club.",
   });
 }

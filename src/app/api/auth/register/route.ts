@@ -11,6 +11,12 @@ import {
 import { recordAuditLog } from "@/lib/audit";
 import { createNotification, sendEmailNotification } from "@/lib/notifications";
 import { registerSchema } from "@/lib/validation";
+import { getSiteUrl } from "@/lib/seo";
+import {
+  buildMemberWelcomeEmailHtml,
+  buildNewMemberAdminNoticeHtml,
+  resolveClubEmail,
+} from "@/lib/email-templates";
 
 export async function POST(req: Request) {
   try {
@@ -112,13 +118,42 @@ export async function POST(req: Request) {
       return created;
     });
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-    const verifyLink = `${appUrl}/login?verifyToken=${encodeURIComponent(verifyToken)}`;
-    const emailResult = await sendEmailNotification({
-      to: user.email,
-      subject: "Verify your IGNITE Club account — GEC Jamui",
-      html: `<p>Welcome to IGNITE Technical &amp; Innovation Club, ${data.fullName}.</p><p>Verify your email: <a href="${verifyLink}">${verifyLink}</a></p>`,
-    });
+    const siteUrl = getSiteUrl();
+    const clubEmail = resolveClubEmail(settings?.contactEmail);
+    const verifyLink = `${siteUrl}/login?verifyToken=${encodeURIComponent(verifyToken)}`;
+
+    const [emailResult] = await Promise.all([
+      sendEmailNotification({
+        to: user.email,
+        replyTo: clubEmail,
+        subject: "Thank you for joining IGNITE Technical & Innovation Club — GEC Jamui",
+        html: buildMemberWelcomeEmailHtml({
+          siteUrl,
+          fullName: data.fullName,
+          email: user.email,
+          department: data.department,
+          academicYear: data.academicYear,
+          rollNumber: data.rollNumber,
+          requireApproval,
+          verifyLink,
+          clubEmail,
+        }),
+      }),
+      sendEmailNotification({
+        to: clubEmail,
+        replyTo: user.email,
+        subject: `[IGNITE Member Joined] ${data.fullName} (${data.department})`,
+        html: buildNewMemberAdminNoticeHtml({
+          siteUrl,
+          fullName: data.fullName,
+          email: user.email,
+          department: data.department,
+          academicYear: data.academicYear,
+          rollNumber: data.rollNumber,
+          status: initialStatus,
+        }),
+      }),
+    ]);
 
     await createNotification({
       userId: user.id,
@@ -144,7 +179,9 @@ export async function POST(req: Request) {
       {
         message: requireApproval
           ? "Registration submitted and pending administrator approval."
-          : "Account created successfully. You can now sign in.",
+          : emailResult.sent
+            ? "Account created successfully! Check your inbox for a welcome & verification email."
+            : "Account created successfully. You can now sign in.",
         status: initialStatus,
         emailVerificationSent: emailResult.sent,
         emailProviderStatus: emailResult.sent ? "sent" : emailResult.reason,
