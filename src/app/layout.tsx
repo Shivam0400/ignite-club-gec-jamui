@@ -111,13 +111,15 @@ export async function generateMetadata(): Promise<Metadata> {
       statusBarStyle: "black-translucent",
       title: "IGNITE GEC Jamui",
     },
-    ...(process.env.GOOGLE_SITE_VERIFICATION
-      ? {
-          verification: {
-            google: process.env.GOOGLE_SITE_VERIFICATION,
-          },
-        }
-      : {}),
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION
+        ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+        : {}),
+      other: {
+        "msvalidate.01":
+          process.env.BING_SITE_VERIFICATION || "FF9182B135DFCFAAF2CFB8A06BE8A355",
+      },
+    },
   };
 }
 
